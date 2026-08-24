@@ -1,0 +1,19 @@
+{{ define "main" }}
+  <div class="ambient ambient--interior" aria-hidden="true"></div>
+  <article class="page-shell">
+    <header class="page-hero">
+      <p class="eyebrow">u-forge.ai</p>
+      <h1>{{ .Title }}</h1>
+      {{ with .Description }}<p class="page-hero__lede">{{ . }}</p>{{ end }}
+    </header>
+    <div class="prose">
+      {{ .Content }}
+      {{ if eq .Section "download" }}
+        <div class="download-actions">
+          <a class="button button--primary" href="{{ site.Params.releaseURL }}">Open the latest release {{ partial "arrow.html" }}</a>
+          <a class="button button--secondary" href="{{ site.Params.githubURL }}/blob/main/COMPAT.md">Read full compatibility guidance</a>
+        </div>
+      {{ end }}
+    </div>
+  </article>
+{{ end }}

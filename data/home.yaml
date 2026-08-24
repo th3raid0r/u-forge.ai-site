@@ -1,0 +1,91 @@
+eyebrow: Local-first worldbuilding for game masters
+headline: Your world is connected. Your notes should be too.
+lede: >-
+  u-forge turns scattered campaign lore into a living world you can see,
+  search, and talk to—so the right detail is there when your table needs it.
+primary_cta: Download the Linux alpha
+secondary_cta: See why it matters
+
+problems:
+  eyebrow: The real problem
+  title: The lore is not lost. The connections are.
+  intro: >-
+    Campaigns grow sideways. A favor owed in session three changes a faction
+    six months later. An artifact crosses three owners. A place name becomes a
+    prophecy. Flat notes preserve the facts, but they make the world harder to
+    hold in your head.
+  items:
+    - number: "01"
+      title: Important threads disappear
+      text: >-
+        Characters, places, factions, and events live in separate pages while
+        the relationships that make them meaningful fade into the margins.
+    - number: "02"
+      title: Recall breaks the moment
+      text: >-
+        The answer exists somewhere, but searching folders during a session
+        turns a dramatic beat into dead air.
+    - number: "03"
+      title: The tool reshapes the world
+      text: >-
+        Fixed campaign templates force distinct settings into the same boxes,
+        leaving the most interesting details as exceptions.
+
+outcomes:
+  eyebrow: A world that works like a world
+  title: Spend less energy managing lore. Spend more of it using lore.
+  items:
+    - icon: constellation
+      title: Keep every thread connected
+      text: >-
+        See who serves whom, what happened where, and which old promise is
+        about to matter again. Your setting becomes a navigable whole instead
+        of a pile of pages.
+    - icon: spark
+      title: Bring answers back at table speed
+      text: >-
+        Find details by exact words, meaning, or context—even when you remember
+        the idea but not the note. Stay with the players instead of hunting
+        through folders.
+    - icon: facets
+      title: Build around your campaign
+      text: >-
+        Define the people, places, systems, and relationships your setting
+        actually needs. The workspace adapts to your world, not the reverse.
+
+proof:
+  eyebrow: One place to think
+  title: See the world. Follow the thread. Keep creating.
+  text: >-
+    The canvas, details, search, and assistant share one native workspace.
+    Explore a relationship, inspect the underlying lore, and ask what it means
+    without losing your place.
+  caption: >-
+    A connected setting in u-forge: search at left, the living world canvas at
+    center, editable details below, and a context-aware assistant at right.
+
+local:
+  eyebrow: Local-first by design
+  title: Your campaign stays yours.
+  text: >-
+    Worlds live in local SQLite databases. There is no required account,
+    subscription, or hosted service. Editing, graph exploration, import and
+    export, and full-text search keep working without an AI server.
+  note: >-
+    Compatible local models can add semantic recall and an assistant that
+    understands your world. They are an option, not the foundation.
+
+roadmap:
+  eyebrow: The road ahead
+  title: From connected lore to a complete campaign workspace.
+  text: >-
+    The graph is the foundation. Timeline, geography, session memory, and rules
+    will deepen the same world instead of becoming separate silos.
+
+closing:
+  eyebrow: The next session is already connected
+  title: Build the world once. Find it when it matters.
+  text: >-
+    u-forge is alpha software for x86_64 Linux. Try the current release, bring
+    a real campaign, and help shape the workspace around the way game masters
+    actually think.

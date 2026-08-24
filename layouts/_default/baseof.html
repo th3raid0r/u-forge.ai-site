@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="{{ site.Language.Locale | default "en-US" }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#181825">
+    <meta name="color-scheme" content="dark">
+    <meta name="description" content="{{ .Description | default site.Params.description }}">
+    <link rel="canonical" href="{{ .Permalink }}">
+
+    <meta property="og:site_name" content="{{ site.Title }}">
+    <meta property="og:type" content="{{ if .IsHome }}website{{ else }}article{{ end }}">
+    <meta property="og:title" content="{{ if .IsHome }}{{ site.Title }} — {{ .Title }}{{ else }}{{ .Title }} — {{ site.Title }}{{ end }}">
+    <meta property="og:description" content="{{ .Description | default site.Params.description }}">
+    <meta property="og:url" content="{{ .Permalink }}">
+    {{ with resources.Get "images/u-forge-ai.png" }}<meta property="og:image" content="{{ .Permalink }}">{{ end }}
+    <meta name="twitter:card" content="summary_large_image">
+
+    <title>{{ if .IsHome }}{{ site.Title }} — {{ .Title }}{{ else }}{{ .Title }} — {{ site.Title }}{{ end }}</title>
+    <link rel="icon" href="{{ "icon.svg" | relURL }}" type="image/svg+xml">
+    {{ with resources.Get "css/main.css" }}
+      {{ if hugo.IsDevelopment }}
+        <link rel="stylesheet" href="{{ .RelPermalink }}">
+      {{ else }}
+        {{ with . | minify | fingerprint }}
+          <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" crossorigin="anonymous">
+        {{ end }}
+      {{ end }}
+    {{ end }}
+  </head>
+  <body class="{{ if .IsHome }}home{{ else }}interior{{ end }}">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    {{ partial "header.html" . }}
+    <main id="main-content">
+      {{ block "main" . }}{{ end }}
+    </main>
+    {{ partial "footer.html" . }}
+  </body>
+</html>

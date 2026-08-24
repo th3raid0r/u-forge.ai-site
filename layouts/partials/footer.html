@@ -1,0 +1,29 @@
+<footer class="site-footer">
+  <div class="site-footer__inner section-shell">
+    <div class="site-footer__brand">
+      <a class="brand" href="{{ site.Home.RelPermalink }}">
+        <span class="brand__mark" aria-hidden="true">{{ partial "world-mark.html" . }}</span>
+        <span>u-forge<span>.ai</span></span>
+      </a>
+      <p>A connected, local-first worldbuilding workspace for game masters.</p>
+    </div>
+    <div class="site-footer__links">
+      <div>
+        <p>Explore</p>
+        <a href="{{ site.Home.RelPermalink }}#why">Why u-forge</a>
+        <a href="{{ relref . "/roadmap" }}">Roadmap</a>
+        <a href="{{ relref . "/download" }}">Download</a>
+      </div>
+      <div>
+        <p>Project</p>
+        <a href="{{ site.Params.githubURL }}">GitHub</a>
+        <a href="{{ site.Params.kofiURL }}">Support on Ko-fi</a>
+        <a href="{{ relref . "/privacy" }}">Privacy</a>
+      </div>
+    </div>
+  </div>
+  <div class="site-footer__bottom section-shell">
+    <p>© {{ now.Year }} u-forge.ai. Your worlds belong to you.</p>
+    <p>Open source under the <a href="{{ site.Params.githubURL }}#license">MIT License</a>.</p>
+  </div>
+</footer>

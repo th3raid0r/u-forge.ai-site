@@ -1,0 +1,10 @@
+{{ define "main" }}
+  <div class="ambient ambient--interior" aria-hidden="true"></div>
+  <section class="not-found section-shell">
+    <p class="not-found__code">404</p>
+    <p class="eyebrow">Thread not found</p>
+    <h1>This path left the known world.</h1>
+    <p>The page may have moved, or the relationship was never mapped.</p>
+    <a class="button button--primary" href="{{ site.Home.RelPermalink }}">Return to the world {{ partial "arrow.html" }}</a>
+  </section>
+{{ end }}

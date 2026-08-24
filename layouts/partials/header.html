@@ -1,0 +1,25 @@
+<header class="site-header">
+  <div class="site-header__inner section-shell">
+    <a class="brand" href="{{ site.Home.RelPermalink }}" aria-label="u-forge.ai home">
+      <span class="brand__mark" aria-hidden="true">{{ partial "world-mark.html" . }}</span>
+      <span>u-forge<span>.ai</span></span>
+    </a>
+    <nav class="desktop-nav" aria-label="Primary navigation">
+      <a href="{{ site.Home.RelPermalink }}#why">Why u-forge</a>
+      <a href="{{ site.Home.RelPermalink }}#outcomes">Outcomes</a>
+      <a href="{{ relref . "/roadmap" }}">Roadmap</a>
+      <a href="{{ site.Params.githubURL }}">GitHub</a>
+    </nav>
+    <a class="button button--small button--header" href="{{ relref . "/download" }}">Get the alpha {{ partial "arrow.html" }}</a>
+    <details class="mobile-nav">
+      <summary aria-label="Open navigation"><span></span><span></span><span></span></summary>
+      <nav aria-label="Mobile navigation">
+        <a href="{{ site.Home.RelPermalink }}#why">Why u-forge</a>
+        <a href="{{ site.Home.RelPermalink }}#outcomes">Outcomes</a>
+        <a href="{{ relref . "/roadmap" }}">Roadmap</a>
+        <a href="{{ relref . "/download" }}">Download</a>
+        <a href="{{ site.Params.githubURL }}">GitHub</a>
+      </nav>
+    </details>
+  </div>
+</header>
