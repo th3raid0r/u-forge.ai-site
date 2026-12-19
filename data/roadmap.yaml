@@ -1,29 +1,9 @@
-releases:
-  - version: v0.1.2
-    title: Refine the foundation
-    summary: Make the core worldbuilding experience smoother and more dependable.
-    status: next
-  - version: v0.2
-    title: Give every kind a visual identity
-    summary: Schema-embedded icons make people, places, artifacts, and everything else recognizable across the world and graph.
-  - version: v0.3
-    title: Remember more precisely
-    summary: Smarter embedding and chunking improve semantic recall as worlds grow.
-  - version: v0.4
-    title: See history unfold
-    summary: An explorable timeline connects epochs, eras, events, narrative arcs, and their consequences.
-  - version: v0.5
-    title: Let the world reveal its geography
-    summary: A world map uses existing location relationships to place connected entities automatically.
-  - version: v0.6
-    title: Preserve what happened at the table
-    summary: Session diarization and transcription turn play into durable, searchable world memory.
-  - version: v0.7–v0.8
-    title: Connect the rules to the world
-    summary: Sourced rules from PDF become a dedicated graph linked to the people, places, and situations they govern.
-  - version: v0.9
-    title: Bring the experience together
-    summary: A focused refinement release unifies the complete campaign workflow.
-  - version: v1.0
-    title: Your complete campaign workspace
-    summary: Preparation, world knowledge, and play reinforce one another without giving up the local-first foundation.
+proposals:
+  - title: A timeline
+    summary: Follow an oath from the era it was sworn in to the hearing that finally settled it.
+  - title: A world map
+    summary: Use location links you already made to put places and their inhabitants on a map.
+  - title: Session transcripts
+    summary: Identify speakers and find the moment at the table when somebody actually made that promise.
+  - title: Rules from PDFs
+    summary: Link a ruling to the passage and page it came from, alongside the house rule that changed it.

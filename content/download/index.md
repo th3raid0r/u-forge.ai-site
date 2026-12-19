@@ -1,38 +1,32 @@
 +++
-title = "Download the u-forge alpha"
-description = "Try the current u-forge alpha for x86_64 GNU/Linux."
+title = "Try Universe Forge"
+description = "Build v0.2.0 from source to follow the Eel Gate example, or try the packaged Linux alpha."
 +++
 
-u-forge is currently alpha software. The official package targets **x86_64
-GNU/Linux** and is distributed as an AppImage with a companion SHA-256
-checksum.
+**[Back up your world](https://github.com/th3raid0r/u-forge.ai/blob/main/docs/graph-checkpoint.md)
+before switching builds.** Startup can upgrade an existing database before
+the window opens.
 
-The current build is developed and tested primarily on Arch Linux, CachyOS,
-and Ubuntu 26.04. A contemporary X11 or Wayland desktop and working graphics
-drivers are expected.
+## Explore Eel Gate
 
-## Verify and run
+[Build from source](https://github.com/th3raid0r/u-forge.ai/blob/main/BUILD.md)
+for the v0.2.0 work shown here. In **Create your world**, keep both paths,
+choose **Next**, then **Create**. Search **Words** for *bread*.
 
-Download both the AppImage and its `.sha256` file from the latest release, then
-run:
+Editing, keyword search and Viewpoint work without a model. To ask about
+the two Witness shells, open **File → Backend Settings** and choose a
+tool-capable chat model through Lemonade. Review
+[model settings and data sharing](https://github.com/th3raid0r/u-forge.ai/blob/main/docs/manual-routing-policy.md)
+before connecting an external service or enabling remote chat.
+
+## Prefer an AppImage?
+
+The packaged **x86_64 GNU/Linux** alpha can differ from the source build.
+Download the AppImage and its `.sha256` file from the release below.
+In a folder containing just those two files, verify before running:
 
 ```bash
-sha256sum --check u-forge-*.AppImage.sha256
-chmod +x u-forge-*.AppImage
-./u-forge-*.AppImage
+sha256sum --check u-forge-*-x86_64.AppImage.sha256 &&
+  chmod +x u-forge-*-x86_64.AppImage &&
+  ./u-forge-*-x86_64.AppImage
 ```
-
-The AppImage includes u-forge, its starter schemas and example world, and a
-private Lemonade runtime for supported Linux systems.
-
-## What if local AI is unavailable?
-
-Your world does not depend on an AI server. Graph navigation, editing,
-import/export, and full-text search remain available without one. Semantic
-search, reranking, speech, and the assistant depend on compatible local models
-and hardware.
-
-For the best all-in-one local AI experience, a recent high-memory AMD APU such
-as Strix Halo is ideal. A conventional desktop with a discrete GPU can also be
-a capable setup. Model size and responsiveness will depend on available system
-memory, VRAM, and the selected local models.

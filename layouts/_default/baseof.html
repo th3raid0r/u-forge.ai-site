@@ -13,7 +13,10 @@
     <meta property="og:title" content="{{ if .IsHome }}{{ site.Title }} — {{ .Title }}{{ else }}{{ .Title }} — {{ site.Title }}{{ end }}">
     <meta property="og:description" content="{{ .Description | default site.Params.description }}">
     <meta property="og:url" content="{{ .Permalink }}">
-    {{ with resources.Get "images/u-forge-ai.png" }}<meta property="og:image" content="{{ .Permalink }}">{{ end }}
+    {{ with resources.Get "images/u-forge-ai.png" }}
+      <meta property="og:image" content="{{ .Permalink }}">
+      <meta property="og:image:alt" content="{{ hugo.Data.home.scene.alt }}">
+    {{ end }}
     <meta name="twitter:card" content="summary_large_image">
 
     <title>{{ if .IsHome }}{{ site.Title }} — {{ .Title }}{{ else }}{{ .Title }} — {{ site.Title }}{{ end }}</title>

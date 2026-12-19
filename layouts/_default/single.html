@@ -8,7 +8,7 @@
     </header>
     <div class="prose">
       {{ .Content }}
-      {{ if eq .Section "download" }}
+      {{ if eq .Path "/download" }}
         <div class="download-actions">
           <a class="button button--primary" href="{{ site.Params.releaseURL }}">Open the latest release {{ partial "arrow.html" }}</a>
           <a class="button button--secondary" href="{{ site.Params.githubURL }}/blob/main/COMPAT.md">Read full compatibility guidance</a>

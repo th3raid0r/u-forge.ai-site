@@ -1,91 +1,85 @@
-eyebrow: Local-first worldbuilding for game masters
-headline: Your world is connected. Your notes should be too.
+eyebrow: Universe Forge · For tabletop GMs
+headline: “Bread boats go free. Can we prove it?”
 lede: >-
-  u-forge turns scattered campaign lore into a living world you can see,
-  search, and talk to—so the right detail is there when your table needs it.
-primary_cta: Download the Linux alpha
-secondary_cta: See why it matters
+  You invented a tollgate months ago. Tonight your players turn up with a
+  boat full of bread. Follow the links on your world canvas or ask the
+  Assistant to trace the evidence.
+primary_cta: Try v0.2.0
+secondary_cta: Trace the promise
 
-problems:
-  eyebrow: The real problem
-  title: The lore is not lost. The connections are.
-  intro: >-
-    Campaigns grow sideways. A favor owed in session three changes a faction
-    six months later. An artifact crosses three owners. A place name becomes a
-    prophecy. Flat notes preserve the facts, but they make the world harder to
-    hold in your head.
-  items:
-    - number: "01"
-      title: Important threads disappear
-      text: >-
-        Characters, places, factions, and events live in separate pages while
-        the relationships that make them meaningful fade into the margins.
-    - number: "02"
-      title: Recall breaks the moment
-      text: >-
-        The answer exists somewhere, but searching folders during a session
-        turns a dramatic beat into dead air.
-    - number: "03"
-      title: The tool reshapes the world
-      text: >-
-        Fixed campaign templates force distinct settings into the same boxes,
-        leaving the most interesting details as exceptions.
-
-outcomes:
-  eyebrow: A world that works like a world
-  title: Spend less energy managing lore. Spend more of it using lore.
-  items:
-    - icon: constellation
-      title: Keep every thread connected
-      text: >-
-        See who serves whom, what happened where, and which old promise is
-        about to matter again. Your setting becomes a navigable whole instead
-        of a pile of pages.
-    - icon: spark
-      title: Bring answers back at table speed
-      text: >-
-        Find details by exact words, meaning, or context—even when you remember
-        the idea but not the note. Stay with the players instead of hunting
-        through folders.
-    - icon: facets
-      title: Build around your campaign
-      text: >-
-        Define the people, places, systems, and relationships your setting
-        actually needs. The workspace adapts to your world, not the reverse.
-
-proof:
-  eyebrow: One place to think
-  title: See the world. Follow the thread. Keep creating.
-  text: >-
-    The canvas, details, search, and assistant share one native workspace.
-    Explore a relationship, inspect the underlying lore, and ask what it means
-    without losing your place.
+scene:
+  alt: >-
+    Siv’s goal is to exempt bread boats at Eel Gate. The Assistant traces the old pledge to Orra’s shell, not the Witness Siv carries.
   caption: >-
-    A connected setting in u-forge: search at left, the living world canvas at
-    center, editable details below, and a context-aware assistant at right.
+    The diamond ties Siv’s goal, “Exempt bread boats,” to Eel Gate.
+    The Assistant traces the recording to a different shell.
+
+discovery:
+  eyebrow: At the table · Eel Gate
+  title: “Nobody promised free passage.”
+  text: >-
+    That’s the rumor at the gate. Search for “bread” and you get two hits:
+    Siv and an old pledge. Open the pledge. “Bread boats shall pass free.”
+  turn: >-
+    Siv even recorded it on a shell called a Witness. The players ask Siv
+    to hand it over. There’s just one problem.
+  question: Who’s carrying the recording?
+  answer: >-
+    There are two shells called Witness. Follow each one to its recording,
+    then to the event it came from. Orra has the promise Siv recorded.
+    Siv has Orra’s recording of the ruling that refuted the rumor.
+  ruling: >-
+    Will the tollkeeper honor the ruling, or make the party go looking
+    for Orra? You decide.
+
+assistant:
+  alt: >-
+    The Assistant identifies Orra’s ochre 18 as the shell with the old
+    pledge and Siv’s cobalt 17 as the one with the later ruling.
+  caption: >-
+    A real reply from Qwen4-35B-A3B in the v0.2.0 development build.
+    Check answers against the links. Models can get them wrong.
+  eyebrow: The optional Assistant
+  title: Talk to your world.
+  text: >-
+    “Who carries the Witness that recorded the old pledge about bread boats?”
+    The Assistant can combine keyword and semantic search to find both
+    shells and compare their histories.
+  example: >-
+    After the session, put it to work in the other direction. “Create an actor
+    named Vale, the tollkeeper. Link Vale to the event ‘The second seal’.
+    Leave the rumor alone.”
+    A tool-capable model can change your world, so check its edits.
+  rules: >-
+    You define the kinds of things in your setting, their fields and which
+    links make sense. Those definitions guide both the editor and the
+    Assistant. In a ghost story, make the oath itself a character. Give it
+    an expiry date and let it haunt a house.
 
 local:
-  eyebrow: Local-first by design
-  title: Your campaign stays yours.
+  eyebrow: A local desktop app
+  title: Your world is yours.
   text: >-
-    Worlds live in local SQLite databases. There is no required account,
-    subscription, or hosted service. Editing, graph exploration, import and
-    export, and full-text search keep working without an AI server.
+    Your campaign lives in SQLite on your computer. Build and edit the
+    graph, explore it and search by keyword without a model, a server or
+    an account. Viewpoint helps you reason about what an actor could know.
+    It’s a GM screen: private notes are still inspectable.
   note: >-
-    Compatible local models can add semantic recall and an assistant that
-    understands your world. They are an option, not the foundation.
+    Lemonade connects optional models for chat, semantic search and
+    reranking. An external server receives what you send. Even a local
+    server can forward chat history and tool results to a remote provider
+    if you enable remote chat.
 
 roadmap:
-  eyebrow: The road ahead
-  title: From connected lore to a complete campaign workspace.
+  eyebrow: Looking ahead
+  title: When did we promise that?
   text: >-
-    The graph is the foundation. Timeline, geography, session memory, and rules
-    will deepen the same world instead of becoming separate silos.
+    Imagine following a promise back to the night your players made it,
+    hearing who said it, seeing the crossing on a map and checking the
+    page of the rulebook you used. That’s where we want to take Universe Forge.
 
 closing:
-  eyebrow: The next session is already connected
-  title: Build the world once. Find it when it matters.
+  eyebrow: Start a world
+  title: What will your players ask?
   text: >-
-    u-forge is alpha software for x86_64 Linux. Try the current release, bring
-    a real campaign, and help shape the workspace around the way game masters
-    actually think.
+    Explore Eel Gate in the v0.2.0 source build, or try the packaged Linux alpha.

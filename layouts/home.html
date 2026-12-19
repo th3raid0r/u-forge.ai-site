@@ -3,89 +3,67 @@
   <div class="ambient" aria-hidden="true"></div>
 
   <section class="hero section-shell" aria-labelledby="hero-title">
-    <div class="hero__copy">
+    <div>
       <p class="eyebrow eyebrow--brand"><span></span>{{ $home.eyebrow }}</p>
       <h1 id="hero-title">{{ $home.headline }}</h1>
+    </div>
+    <div class="hero__copy">
       <p class="hero__lede">{{ $home.lede }}</p>
       <div class="hero__actions">
-        <a class="button button--primary" href="{{ site.Params.releaseURL }}">{{ $home.primary_cta }} {{ partial "arrow.html" }}</a>
+        <a class="button button--primary" href="{{ relref . "/download" }}">{{ $home.primary_cta }} {{ partial "arrow.html" }}</a>
         <a class="button button--secondary" href="#why">{{ $home.secondary_cta }}</a>
       </div>
-      <p class="hero__meta"><span aria-hidden="true"></span> Alpha · x86_64 GNU/Linux · AI optional</p>
+      <p class="hero__meta"><span aria-hidden="true"></span> Local desktop app · AI optional · Linux x86_64</p>
     </div>
 
-    <div class="hero__visual" aria-hidden="true">
-      <div class="world-orbit world-orbit--outer"></div>
-      <div class="world-orbit world-orbit--inner"></div>
-      <div class="world-mark">
-        {{ partial "world-mark.html" . }}
-      </div>
-      <div class="node node--one"></div>
-      <div class="node node--two"></div>
-      <div class="node node--three"></div>
-      <div class="node node--four"></div>
-      <div class="thread thread--one"></div>
-      <div class="thread thread--two"></div>
-      <div class="thread thread--three"></div>
-      <div class="hero-card hero-card--one"><span>Character</span><strong>owes a debt to</strong></div>
-      <div class="hero-card hero-card--two"><span>Faction</span><strong>seeks the artifact</strong></div>
-    </div>
-  </section>
-
-  <section id="why" class="problem section-shell section-pad" aria-labelledby="problem-title">
-    <div class="section-heading section-heading--split">
-      <div>
-        <p class="eyebrow">{{ $home.problems.eyebrow }}</p>
-        <h2 id="problem-title">{{ $home.problems.title }}</h2>
-      </div>
-      <p>{{ $home.problems.intro }}</p>
-    </div>
-    <div class="problem-grid">
-      {{ range $home.problems.items }}
-        <article class="problem-card">
-          <span class="problem-card__number">{{ .number }}</span>
-          <h3>{{ .title }}</h3>
-          <p>{{ .text }}</p>
-        </article>
-      {{ end }}
-    </div>
-  </section>
-
-  <section id="outcomes" class="outcomes section-pad">
-    <div class="section-shell">
-      <div class="section-heading section-heading--center">
-        <p class="eyebrow">{{ $home.outcomes.eyebrow }}</p>
-        <h2>{{ $home.outcomes.title }}</h2>
-      </div>
-      <div class="outcome-grid">
-        {{ range $home.outcomes.items }}
-          <article class="outcome-card">
-            <div class="outcome-card__icon outcome-card__icon--{{ .icon }}" aria-hidden="true">{{ partial "outcome-icon.html" . }}</div>
-            <h3>{{ .title }}</h3>
-            <p>{{ .text }}</p>
-          </article>
-        {{ end }}
-      </div>
-    </div>
-  </section>
-
-  <section id="product" class="product section-shell section-pad" aria-labelledby="product-title">
-    <div class="section-heading section-heading--split section-heading--product">
-      <div>
-        <p class="eyebrow">{{ $home.proof.eyebrow }}</p>
-        <h2 id="product-title">{{ $home.proof.title }}</h2>
-      </div>
-      <p>{{ $home.proof.text }}</p>
-    </div>
-    <figure class="product-frame">
-      <div class="product-frame__chrome" aria-hidden="true">
-        <i></i><i></i><i></i><span>u-forge.ai · Foundation</span>
-      </div>
-      {{ with resources.Get "images/u-forge-ai.png" }}
-        <img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="u-forge workspace showing lore search, a relationship graph, editable world details, and an assistant response" loading="lazy">
-      {{ end }}
+    <figure class="hero__visual">
+      {{ $workspace := resources.Get "images/u-forge-ai.png" }}
+      <a href="{{ $workspace.RelPermalink }}">
+        <picture>
+          {{ with resources.Get "images/eel-gate.png" }}
+            <source media="(max-width: 680px)" srcset="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}">
+          {{ end }}
+          <img src="{{ $workspace.RelPermalink }}" width="{{ $workspace.Width }}" height="{{ $workspace.Height }}" alt="{{ $home.scene.alt }}" fetchpriority="high">
+        </picture>
+      </a>
+      <figcaption>{{ $home.scene.caption }} <a href="{{ $workspace.RelPermalink }}">Full workspace</a></figcaption>
     </figure>
-    <p class="product-caption">{{ $home.proof.caption }}</p>
+  </section>
+
+  {{ with $home.discovery }}
+    <section id="why" class="story section-pad" aria-labelledby="story-title">
+      <div class="section-shell story-grid">
+        <div>
+          <p class="eyebrow">{{ .eyebrow }}</p>
+          <h2 id="story-title">{{ .title }}</h2>
+          <p>{{ .text }}</p>
+          <p>{{ .turn }}</p>
+        </div>
+        <div class="story-turn">
+          <h3>{{ .question }}</h3>
+          <p>{{ .answer }}</p>
+          <p>{{ .ruling }}</p>
+        </div>
+      </div>
+    </section>
+  {{ end }}
+
+  <section id="assistant" class="section-shell section-pad story-grid" aria-labelledby="assistant-title">
+    {{ with $home.assistant }}
+      <div>
+        <p class="eyebrow">{{ .eyebrow }}</p>
+        <h2 id="assistant-title">{{ .title }}</h2>
+        <p>{{ .text }}</p>
+        <p>{{ .example }}</p>
+        <p>{{ .rules }}</p>
+      </div>
+      <figure>
+        {{ with resources.Get "images/witness.png" }}
+          <a href="{{ .RelPermalink }}"><img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="{{ $home.assistant.alt }}" loading="lazy"></a>
+        {{ end }}
+        <figcaption>{{ .caption }}</figcaption>
+      </figure>
+    {{ end }}
   </section>
 
   <section id="local-first" class="local-first section-shell section-pad" aria-labelledby="local-title">
@@ -119,10 +97,9 @@
         </div>
       </div>
       <div class="roadmap-track">
-        {{ range first 4 hugo.Data.roadmap.releases }}
+        {{ range hugo.Data.roadmap.proposals }}
           <article class="roadmap-stop">
             <div class="roadmap-stop__dot" aria-hidden="true"></div>
-            <p>{{ .version }}</p>
             <h3>{{ .title }}</h3>
           </article>
         {{ end }}
@@ -137,7 +114,7 @@
       <h2 id="closing-title">{{ $home.closing.title }}</h2>
       <p>{{ $home.closing.text }}</p>
       <div class="hero__actions hero__actions--center">
-        <a class="button button--primary" href="{{ site.Params.releaseURL }}">Download the Linux alpha {{ partial "arrow.html" }}</a>
+        <a class="button button--primary" href="{{ relref . "/download" }}">{{ $home.primary_cta }} {{ partial "arrow.html" }}</a>
         <a class="button button--secondary" href="{{ site.Params.githubURL }}">View on GitHub</a>
       </div>
     </div>
