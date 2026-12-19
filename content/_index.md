@@ -1,4 +1,4 @@
 +++
-title = "A connected worldbuilding workspace for game masters"
-description = "Turn scattered campaign lore into a connected world you can see, search, and talk to—ready when your table needs it."
+title = "Universe Forge · Local worldbuilding for tabletop GMs"
+description = "Can the party prove the bread boats go free? Trace a promise across two recordings in Universe Forge, a local desktop app with an optional AI Assistant."
 +++
