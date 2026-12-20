@@ -1,0 +1,22 @@
+<div class="prompt">
+  <p>{{ trim .Inner " \n" }}</p>
+  <button type="button" hidden class="button button--small button--secondary">Copy prompt</button>
+  <span role="status"></span>
+</div>
+<script type="module">
+  for (const card of document.querySelectorAll(".prompt")) {
+    const button = card.querySelector("button");
+    const prompt = card.querySelector("p");
+    const status = card.querySelector('[role="status"]');
+    button.hidden = false;
+    button.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(prompt.textContent);
+        status.textContent = "Copied";
+      } catch {
+        window.getSelection().selectAllChildren(prompt);
+        status.textContent = "Text selected. Use Copy on your device.";
+      }
+    });
+  }
+</script>

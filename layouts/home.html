@@ -11,59 +11,51 @@
       <p class="hero__lede">{{ $home.lede }}</p>
       <div class="hero__actions">
         <a class="button button--primary" href="{{ relref . "/download" }}">{{ $home.primary_cta }} {{ partial "arrow.html" }}</a>
-        <a class="button button--secondary" href="#why">{{ $home.secondary_cta }}</a>
+        <a class="button button--secondary" href="{{ relref . "/download" }}#explore-a-sample">{{ $home.secondary_cta }}</a>
       </div>
-      <p class="hero__meta"><span aria-hidden="true"></span> Local desktop app · AI optional · Linux x86_64</p>
+      <p class="hero__meta"><span aria-hidden="true"></span> Linux x86_64 · Local desktop app · AI optional</p>
     </div>
 
-    <figure class="hero__visual">
-      {{ $workspace := resources.Get "images/u-forge-ai.png" }}
-      <a href="{{ $workspace.RelPermalink }}">
-        <picture>
-          {{ with resources.Get "images/eel-gate.png" }}
-            <source media="(max-width: 680px)" srcset="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}">
-          {{ end }}
-          <img src="{{ $workspace.RelPermalink }}" width="{{ $workspace.Width }}" height="{{ $workspace.Height }}" alt="{{ $home.scene.alt }}" fetchpriority="high">
-        </picture>
-      </a>
-      <figcaption>{{ $home.scene.caption }} <a href="{{ $workspace.RelPermalink }}">Full workspace</a></figcaption>
-    </figure>
+    {{ partial "first-world.html" . }}
   </section>
 
-  {{ with $home.discovery }}
-    <section id="why" class="story section-pad" aria-labelledby="story-title">
-      <div class="section-shell story-grid">
+  <section id="handoff" class="story section-pad" aria-labelledby="handoff-title">
+    <div class="section-shell">
+      <div class="section-heading section-heading--split">
         <div>
-          <p class="eyebrow">{{ .eyebrow }}</p>
-          <h2 id="story-title">{{ .title }}</h2>
-          <p>{{ .text }}</p>
-          <p>{{ .turn }}</p>
+          <p class="eyebrow">The handoff · Asterion Station</p>
+          <h2 id="handoff-title">Meet Nix Copperwake.</h2>
         </div>
-        <div class="story-turn">
-          <h3>{{ .question }}</h3>
-          <p>{{ .answer }}</p>
-          <p>{{ .ruling }}</p>
+        <div>
+          <p>We saved Nix by hand. The first chat lookup for “the listening device” hit the call limit.
+            In another new chat, we used the full item name. One script read the links and found Nix in 15 seconds.</p>
+          <a class="text-link" href="{{ relref . "/download" }}#try-the-handoff">Try the handoff {{ partial "arrow.html" }}</a>
         </div>
       </div>
-    </section>
-  {{ end }}
-
-  <section id="assistant" class="section-shell section-pad story-grid" aria-labelledby="assistant-title">
-    {{ with $home.assistant }}
-      <div>
-        <p class="eyebrow">{{ .eyebrow }}</p>
-        <h2 id="assistant-title">{{ .title }}</h2>
-        <p>{{ .text }}</p>
-        <p>{{ .example }}</p>
-        <p>{{ .rules }}</p>
-      </div>
-      <figure>
-        {{ with resources.Get "images/witness.png" }}
-          <a href="{{ .RelPermalink }}"><img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="{{ $home.assistant.alt }}" loading="lazy"></a>
+      <div class="story-grid">
+        {{ range $home.handoff }}
+          {{ $shot := resources.Get .image }}
+          <figure>
+            <a href="{{ $shot.RelPermalink }}"><img loading="lazy" src="{{ $shot.RelPermalink }}" width="{{ $shot.Width }}" height="{{ $shot.Height }}" alt="{{ .alt }}"></a>
+            <figcaption>{{ .caption }}</figcaption>
+          </figure>
         {{ end }}
-        <figcaption>{{ .caption }}</figcaption>
-      </figure>
-    {{ end }}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-shell section-pad" id="features" aria-labelledby="features-title">
+    <p class="eyebrow">At the table · In the beta</p>
+    <h2 id="features-title">What do your players do next?</h2>
+    <div class="scenes">
+      {{ range $home.features }}
+        <article>
+          <h3>{{ .title }}</h3>
+          <p>{{ .text }}</p>
+          <a class="text-link" href="{{ .url | relURL }}">{{ .link }} {{ partial "arrow.html" }}</a>
+        </article>
+      {{ end }}
+    </div>
   </section>
 
   {{ with $home.evidence }}
@@ -76,11 +68,11 @@
           </div>
           <div>
             <p>{{ .text }}</p>
-            <a class="text-link" href="{{ site.Params.githubURL }}/blob/main/docs/assistant.md">Try the walkthrough {{ partial "arrow.html" }}</a>
+            <a class="text-link" href="{{ site.Params.githubURL }}/blob/main/docs/assistant.md">Read about Code Mode {{ partial "arrow.html" }}</a>
           </div>
         </div>
         <div class="story-grid">
-          {{ range slice .sources .macro }}
+          {{ range slice .sources .search }}
             {{ $shot := resources.Get .image }}
             <figure>
               <a href="{{ $shot.RelPermalink }}"><img src="{{ $shot.RelPermalink }}" width="{{ $shot.Width }}" height="{{ $shot.Height }}" alt="{{ .alt }}" loading="lazy"></a>
@@ -121,14 +113,6 @@
           <p>{{ $home.roadmap.text }}</p>
           <a class="text-link" href="{{ relref . "/roadmap" }}">Explore the full roadmap {{ partial "arrow.html" }}</a>
         </div>
-      </div>
-      <div class="roadmap-track">
-        {{ range hugo.Data.roadmap.proposals }}
-          <article class="roadmap-stop">
-            <div class="roadmap-stop__dot" aria-hidden="true"></div>
-            <h3>{{ .title }}</h3>
-          </article>
-        {{ end }}
       </div>
     </div>
   </section>

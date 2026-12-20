@@ -13,7 +13,7 @@
     <meta property="og:title" content="{{ if .IsHome }}{{ site.Title }} — {{ .Title }}{{ else }}{{ .Title }} — {{ site.Title }}{{ end }}">
     <meta property="og:description" content="{{ .Description | default site.Params.description }}">
     <meta property="og:url" content="{{ .Permalink }}">
-    {{ with resources.Get "images/u-forge-ai.png" }}
+    {{ with resources.Get "images/station.png" }}
       <meta property="og:image" content="{{ .Permalink }}">
       <meta property="og:image:alt" content="{{ hugo.Data.home.scene.alt }}">
     {{ end }}

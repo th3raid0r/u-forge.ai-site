@@ -1,86 +1,94 @@
 eyebrow: Universe Forge · For tabletop GMs
-headline: “Bread boats go free. Can we prove it?”
+headline: Watch your world come to life.
 lede: >-
-  You invented a tollgate months ago. Tonight your players turn up with a
-  boat full of bread. Follow the links on your world canvas or ask the
-  Assistant to trace the evidence.
-primary_cta: Try the beta
-secondary_cta: Trace the promise
+  An asteroid station on strike. Just 36 hours of air. Ask the Assistant
+  to build it. Then change a fact by hand and start a new chat.
+  Who’s carrying the listening device now?
+primary_cta: Build your first world
+secondary_cta: Explore a sample
 
 scene:
-  alt: >-
-    Siv’s goal is to exempt bread boats at Eel Gate. The Assistant traces the old pledge to Orra’s shell, not the Witness Siv carries.
-  caption: >-
-    The diamond ties Siv’s goal, “Exempt bread boats,” to Eel Gate.
-    The Assistant traces the recording to a different shell.
+  alt: Maren Voss linked in gold to the Waystation Compact, below the Night Shift Strike.
+  title: The world survives the conversation.
+  beats:
+    - Rhea pockets a listening device. We hand it to a new courier in the editor without telling the Assistant.
+    - In a blank chat, we ask who has it. Watch the Assistant find a name we never typed into chat.
+  caption: "45-second silent edit · Second world, local AI. Creation took 7 min 8 sec. Waits cut, failed lookup included."
 
-discovery:
-  eyebrow: At the table · Eel Gate
-  title: “Nobody promised free passage.”
-  text: >-
-    That’s the rumor at the gate. Search for “bread” and you get two hits:
-    Siv and an old pledge. Open the pledge. “Bread boats shall pass free.”
-  turn: >-
-    Siv even recorded it on a shell called a Witness. The players ask Siv
-    to hand it over. There’s just one problem.
-  question: Who’s carrying the recording?
-  answer: >-
-    There are two shells called Witness. Follow each one to its recording,
-    then to the event it came from. Orra has the promise Siv recorded.
-    Siv has Orra’s recording of the ruling that refuted the rumor.
-  ruling: >-
-    Will the tollkeeper honor the ruling, or make the party go looking
-    for Orra? You decide.
+handoff:
+  - image: images/handoff.png
+    alt: Carried by Nix Copperwake. Owned by Meridian Extraction Holdings.
+    caption: The editor, after reopening the device. The carrier changed. The owner didn’t.
+  - image: images/answer.png
+    alt: The new chat names Meridian as owner and Nix as carrier, and cites the Union Office Listening Device.
+    caption: The answer in the new chat. Click the source to check the links. A model can still get the story wrong.
 
-assistant:
-  alt: >-
-    The Assistant identifies Orra’s ochre 18 as the shell with the old
-    pledge and Siv’s cobalt 17 as the one with the later ruling.
-  caption: >-
-    A real reply from Qwen4-35B-A3B in the v0.2.0 development build.
-    Check answers against the links. Models can get them wrong.
-  eyebrow: The optional Assistant
-  title: Talk to your world.
-  text: >-
-    “Who carries the Witness that recorded the old pledge about bread boats?”
-    The Assistant can combine keyword and semantic search to find both
-    shells and compare their histories.
-  example: >-
-    After the session, put it to work in the other direction. “Create an actor
-    named Vale, the tollkeeper. Link Vale to the event ‘The second seal’.
-    Leave the rumor alone.”
-    A tool-capable model can change your world, so check its edits.
-  rules: >-
-    You define the kinds of things in your setting, their fields and which
-    links make sense. Those definitions guide both the editor and the
-    Assistant. In a ghost story, make the oath itself a character. Give it
-    an expiry date and let it haunt a house.
+features:
+  - title: Would you take a berth?
+    text: >-
+      The Waystation Compact has fuel for one short burn to Kestrel Anchorage.
+      Not enough for everyone. Follow the gold line to Maren Voss. She knows the
+      ship’s life-support scrubber is damaged. She hasn’t told them.
+      Warn the others or hunt for a spare?
+    link: See Maren’s secret
+    url: /images/maren.png
+  - title: The party skips the palace.
+    text: >-
+      They’ve hired a ferryman instead. Add him as an actor, link him to
+      the rebels and give him a reason to turn back. Next week, follow the
+      link from the rebels to find him again.
+    link: Try the editor
+    url: /download/#explore-a-sample
+  - title: Who heard the warning?
+    text: >-
+      Rhea told Bren only “Someone is listening.” Viewpoint highlights those
+      words, not the owner of the bug. A clue isn’t proof. What does Bren
+      do if the players accuse management?
+    link: See what Bren was told
+    url: /images/warning.png
+  - title: Who found it first?
+    text: >-
+      Nix carries the device now. The old note still says Rhea pocketed it.
+      When the players ask who found it, check the note as well as the
+      current link. They tell you two different things.
+    link: Check the handoff
+    url: "#handoff"
+  - title: A curse outlives its caster.
+    text: >-
+      In your setting, oaths can haunt houses. Give an oath its own record,
+      an expiry date and a link to the house. Your schema tells the editor
+      and the Assistant which fields and links are allowed.
+    link: Read about world definitions
+    url: https://github.com/th3raid0r/u-forge.ai/blob/main/docs/ontology-packages.md
+  - title: Another suspect walks in.
+    text: >-
+      Run the same character brief with a different name. A world macro
+      can look up the record without a new model reply. Check a script
+      before you run it — macros can also write.
+    link: See Code Mode and macros
+    url: "#code-mode"
 
 evidence:
-  eyebrow: Code Mode · Eel Gate
-  title: Which goal belongs to the gate?
+  eyebrow: Inside the Assistant · Development preview
+  title: How did it find Nix?
   text: >-
-    Siv wanted a ruling and a way through for the bread boats. Ask which
-    goal points to Eel Gate. In Code Mode the Assistant can write a short
-    script to follow that link. Open run_js to see what it checked.
+    Open a tool call to see what the Assistant read. In Code Mode it can
+    write a script to follow links. You can save a useful script as a macro
+    and run it again without another model reply. Review it first:
+    scripts can edit your world.
   sources:
-    image: images/siv-sources.png
-    alt: >-
-      The Assistant reports 2/2 for Exempt bread boats, identifies Secure a
-      ruling as retired and offers buttons for Siv and Eel Gate.
+    image: images/lookup.png
+    alt: The expanded run_js script resolves the device by name and checks owned_by and carried_by separately.
     caption: >-
-      Follow the evidence. Click Siv below the answer to open Details.
-      Both goals belong to Siv, but only “Exempt bread boats” targets Eel Gate.
-  macro:
-    image: images/witness-macro.png
-    alt: >-
-      The characterBrief script finds two assets named Witness. Each has
-      its own ID and a link to its record.
+      In the film, the full title worked. The script looked up the device
+      and followed two links. Only one led to the courier.
+  search:
+    image: images/search.png
+    alt: The ordinary search tool finds the Union Office Listening Device by keyword with no script.
     caption: >-
-      Try the characterBrief macro with Siv, then Witness. It finds both
-      shells instead of picking one. Save your own scripts as world macros
-      to run again without another model call. Review them first: scripts
-      can edit your world.
+      Later we made Code Mode optional and asked for search tools only.
+      “Listening device” worked this time. One keyword search found the
+      item, and the reply distinguished Nix from Rhea.
 
 local:
   eyebrow: A local desktop app
@@ -108,4 +116,4 @@ closing:
   eyebrow: Start a world
   title: What will your players ask?
   text: >-
-    Try Eel Gate in the first Linux beta. Tell us where you got stuck or what surprised you.
+    Start with a blank canvas or explore the Linux beta’s sample without a model.

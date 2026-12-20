@@ -1,0 +1,33 @@
+{{ $scene := hugo.Data.home.scene }}
+{{ $poster := resources.Get "images/station.png" }}
+<figure class="premiere">
+  <div class="premiere__player">
+    <video controls muted playsinline preload="none" width="1080" height="840"
+           aria-label="From an empty station to a new chat: the listening device changes hands"
+           aria-describedby="station-caption" poster="{{ $poster.RelPermalink }}" src="{{ "station.mp4" | relURL }}">
+      <a href="{{ "station.mp4" | relURL }}">Watch the silent demo</a>
+    </video>
+    <button type="button" hidden>▶ &nbsp; Watch · 45s</button>
+  </div>
+  <script type="module">
+    const video = document.querySelector(".premiere video");
+    const start = video.nextElementSibling;
+    start.hidden = false;
+    start.addEventListener("click", () => {
+      video.scrollIntoView({ block: "center", behavior: "instant" });
+      video.focus({ preventScroll: true });
+      video.play().catch(() => { start.hidden = true; });
+    });
+    video.addEventListener("play", () => { start.hidden = true; });
+  </script>
+  <figcaption id="station-caption">
+    <p class="eyebrow">Asterion Station · Development preview</p>
+    <h2>{{ $scene.title }}</h2>
+    {{ range $scene.beats }}
+      <p>{{ . }}</p>
+    {{ end }}
+    <p class="premiere__note">{{ $scene.caption }}</p>
+    <a href="{{ $poster.RelPermalink }}">Open still</a> ·
+    <a href="{{ "station.mp4" | relURL }}">Watch full size</a>
+  </figcaption>
+</figure>
