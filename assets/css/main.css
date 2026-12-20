@@ -864,9 +864,7 @@ figcaption a {
 
 .download-actions {
   display: flex;
-  margin-top: 3rem;
-  padding-top: 2rem;
-  border-top: 1px solid var(--border-subtle);
+  margin-block: 1.8rem;
   flex-wrap: wrap;
   gap: 0.8rem;
 }

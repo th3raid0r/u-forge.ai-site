@@ -4,7 +4,7 @@ lede: >-
   You invented a tollgate months ago. Tonight your players turn up with a
   boat full of bread. Follow the links on your world canvas or ask the
   Assistant to trace the evidence.
-primary_cta: Try v0.2.0
+primary_cta: Try the beta
 secondary_cta: Trace the promise
 
 scene:
@@ -108,4 +108,4 @@ closing:
   eyebrow: Start a world
   title: What will your players ask?
   text: >-
-    Explore Eel Gate in the v0.2.0 source build, or try the packaged Linux alpha.
+    Try Eel Gate in the first Linux beta. Tell us where you got stuck or what surprised you.
