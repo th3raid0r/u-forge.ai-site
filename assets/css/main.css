@@ -480,8 +480,8 @@ figcaption a {
   justify-self: center;
 }
 
-#assistant + .local-first {
-  border-top: 1px solid var(--border-subtle);
+#code-mode .story-grid {
+  align-items: start;
 }
 
 .section-heading {

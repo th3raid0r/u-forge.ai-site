@@ -66,6 +66,32 @@
     {{ end }}
   </section>
 
+  {{ with $home.evidence }}
+    <section id="code-mode" class="story section-pad" aria-labelledby="evidence-title">
+      <div class="section-shell">
+        <div class="section-heading section-heading--split">
+          <div>
+            <p class="eyebrow">{{ .eyebrow }}</p>
+            <h2 id="evidence-title">{{ .title }}</h2>
+          </div>
+          <div>
+            <p>{{ .text }}</p>
+            <a class="text-link" href="{{ site.Params.githubURL }}/blob/main/docs/assistant.md">Try the walkthrough {{ partial "arrow.html" }}</a>
+          </div>
+        </div>
+        <div class="story-grid">
+          {{ range slice .sources .macro }}
+            {{ $shot := resources.Get .image }}
+            <figure>
+              <a href="{{ $shot.RelPermalink }}"><img src="{{ $shot.RelPermalink }}" width="{{ $shot.Width }}" height="{{ $shot.Height }}" alt="{{ .alt }}" loading="lazy"></a>
+              <figcaption>{{ .caption }}</figcaption>
+            </figure>
+          {{ end }}
+        </div>
+      </div>
+    </section>
+  {{ end }}
+
   <section id="local-first" class="local-first section-shell section-pad" aria-labelledby="local-title">
     <div class="local-first__visual" aria-hidden="true">
       <div class="vault">
