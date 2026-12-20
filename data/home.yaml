@@ -4,7 +4,7 @@ lede: >-
   You invented a tollgate months ago. Tonight your players turn up with a
   boat full of bread. Follow the links on your world canvas or ask the
   Assistant to trace the evidence.
-primary_cta: Try v0.2.0
+primary_cta: Try the beta
 secondary_cta: Trace the promise
 
 scene:
@@ -56,6 +56,32 @@ assistant:
     Assistant. In a ghost story, make the oath itself a character. Give it
     an expiry date and let it haunt a house.
 
+evidence:
+  eyebrow: Code Mode · Eel Gate
+  title: Which goal belongs to the gate?
+  text: >-
+    Siv wanted a ruling and a way through for the bread boats. Ask which
+    goal points to Eel Gate. In Code Mode the Assistant can write a short
+    script to follow that link. Open run_js to see what it checked.
+  sources:
+    image: images/siv-sources.png
+    alt: >-
+      The Assistant reports 2/2 for Exempt bread boats, identifies Secure a
+      ruling as retired and offers buttons for Siv and Eel Gate.
+    caption: >-
+      Follow the evidence. Click Siv below the answer to open Details.
+      Both goals belong to Siv, but only “Exempt bread boats” targets Eel Gate.
+  macro:
+    image: images/witness-macro.png
+    alt: >-
+      The characterBrief script finds two assets named Witness. Each has
+      its own ID and a link to its record.
+    caption: >-
+      Try the characterBrief macro with Siv, then Witness. It finds both
+      shells instead of picking one. Save your own scripts as world macros
+      to run again without another model call. Review them first: scripts
+      can edit your world.
+
 local:
   eyebrow: A local desktop app
   title: Your world is yours.
@@ -82,4 +108,4 @@ closing:
   eyebrow: Start a world
   title: What will your players ask?
   text: >-
-    Explore Eel Gate in the v0.2.0 source build, or try the packaged Linux alpha.
+    Try Eel Gate in the first Linux beta. Tell us where you got stuck or what surprised you.
