@@ -356,9 +356,97 @@ a:hover .arrow-icon {
   align-items: center;
 }
 
-.hero__visual {
+.premiere {
   grid-column: 1 / -1;
-  text-align: center;
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: clamp(1rem, 4vw, 3.5rem);
+  align-items: center;
+  padding: clamp(1rem, 2vw, 1.7rem);
+  background: var(--surface-panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+}
+
+.premiere__player {
+  position: relative;
+}
+
+.premiere__player button {
+  position: absolute;
+  top: 45%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border: 1px solid var(--world-mint);
+  border-radius: 2rem;
+  padding: 0.75rem 1.1rem;
+  background: var(--surface-deep);
+  color: var(--world-mint);
+  font: 700 0.95rem var(--font-sans);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.premiere video {
+  width: 100%;
+  height: auto;
+  display: block;
+  background: var(--surface-deep);
+  border-radius: var(--radius-md);
+}
+
+.premiere figcaption {
+  margin: 0;
+  color: var(--text);
+  font-size: 1rem;
+}
+
+.premiere h2 {
+  font-size: clamp(1.7rem, 3vw, 2.6rem);
+  text-wrap: balance;
+}
+
+.premiere__note {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+.scenes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 27rem), 1fr));
+  gap: 2rem clamp(2rem, 6vw, 5rem);
+}
+
+.scenes article {
+  border-top: 1px solid var(--border);
+  padding-top: 1.5rem;
+}
+
+.scenes h3 {
+  color: var(--accent-soft);
+}
+
+.prompt {
+  margin-block: 1.5rem;
+  padding: 1.25rem;
+  background: var(--surface-panel);
+  border-left: 3px solid var(--world-mint);
+  border-radius: var(--radius-sm);
+}
+
+.prompt button[hidden] {
+  display: none;
+}
+
+.prompt button {
+  cursor: pointer;
+  margin-right: 0.5rem;
+}
+
+.prompt [role="status"] {
+  color: var(--world-mint);
+  font-size: 0.9rem;
 }
 
 .hero h1 {
@@ -457,27 +545,6 @@ figcaption a {
 
 .story-grid p:last-child {
   margin-bottom: 0;
-}
-
-.story-turn {
-  padding-left: clamp(1.5rem, 3vw, 3rem);
-  border-left: 2px solid var(--warning);
-}
-
-.story-turn h3 {
-  color: var(--warning);
-  font-size: 1.6rem;
-  margin-bottom: 1rem;
-}
-
-#assistant img {
-  padding: 0.5rem;
-  background: var(--surface-app);
-}
-
-#assistant figure {
-  max-width: 33rem;
-  justify-self: center;
 }
 
 #code-mode .story-grid {
@@ -624,51 +691,6 @@ figcaption a {
   font-size: 0.9rem;
   font-weight: 700;
   text-decoration: none;
-}
-
-.roadmap-track {
-  position: relative;
-  display: grid;
-  padding-top: 2.7rem;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 1.5rem;
-}
-
-.roadmap-track::before {
-  position: absolute;
-  top: 0.32rem;
-  right: 12.5%;
-  left: 12.5%;
-  height: 1px;
-  background: linear-gradient(90deg, var(--world-lavender), var(--accent), var(--world-mint));
-  content: "";
-  opacity: 0.55;
-}
-
-.roadmap-stop {
-  position: relative;
-  text-align: center;
-}
-
-.roadmap-stop__dot {
-  position: absolute;
-  top: -2.75rem;
-  left: 50%;
-  width: 0.7rem;
-  height: 0.7rem;
-  background: var(--surface-panel);
-  border: 2px solid var(--accent-soft);
-  border-radius: 50%;
-  transform: translateX(-50%);
-  box-shadow: 0 0 0 5px var(--surface-deep);
-}
-
-
-.roadmap-stop h3 {
-  max-width: 13rem;
-  margin: 0 auto;
-  font-size: 1rem;
-  line-height: 1.35;
 }
 
 .closing {
@@ -1062,8 +1084,18 @@ figcaption a {
     gap: 1.5rem;
   }
 
-  .hero__visual {
-    text-align: left;
+  .premiere {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 0;
+  }
+
+  .premiere__player button {
+    font-size: 0.8rem;
+    padding: 0.6rem 0.85rem;
+  }
+
+  .premiere figcaption {
+    padding: 0 1rem 1.5rem;
   }
 
   .hero h1 {
@@ -1109,34 +1141,6 @@ figcaption a {
 
   .local-first__copy {
     order: -1;
-  }
-
-  .roadmap-track {
-    padding: 0 0 0 2rem;
-    grid-template-columns: 1fr;
-    gap: 2.2rem;
-  }
-
-  .roadmap-track::before {
-    top: 0.25rem;
-    bottom: 0.25rem;
-    left: 0.32rem;
-    width: 1px;
-    height: auto;
-  }
-
-  .roadmap-stop {
-    text-align: left;
-  }
-
-  .roadmap-stop__dot {
-    top: 0.2rem;
-    left: -2rem;
-  }
-
-  .roadmap-stop h3 {
-    max-width: none;
-    margin: 0;
   }
 
   .site-footer__inner {
