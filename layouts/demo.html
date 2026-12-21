@@ -1,0 +1,66 @@
+{{ define "main" }}
+  <div class="section-shell demo-opening">
+    {{ partial "first-world.html" . }}
+  </div>
+
+  <section id="opening" class="section-shell spotlight section-pad">
+    <div>
+      <p class="eyebrow">One way to open the game</p>
+      <h2>Two offers at the Hub Market.</h2>
+      <p>At the bar, Maren Voss needs someone to carry a peace proposal across the barricades.
+        Out back, a dealer is selling forged passes off the station. Which offer do you take?</p>
+      <p>Then someone asks, “Can we get everyone out?”</p>
+    </div>
+    <div>
+      <p>Follow Maren’s link to the Waystation Compact. They have a ship and fuel for one short burn.
+        <a href="{{ "images/maren.png" | relURL }}">Maren knows the scrubber is damaged.</a>
+        She hasn’t told them. Now you have a reason to go looking for an engineer.</p>
+      <p>That first build put 13 items and 33 links on the canvas. Some edits were refused.
+        There was already enough to play.</p>
+      <a class="text-link" href="#build-the-station">Get the starting prompt {{ partial "arrow.html" }}</a>
+    </div>
+  </section>
+
+  <section id="handoff" class="story section-pad" aria-labelledby="handoff-title">
+    <div class="section-shell">
+      <div class="section-heading section-heading--split">
+        <div>
+          <p class="eyebrow">The handoff</p>
+          <h2 id="handoff-title">The world survives the conversation.</h2>
+        </div>
+        <div>
+          <p>Rhea pocketed a listening device. We added a courier, Nix Copperwake, by hand and gave it to them.
+            Could a fresh chat find a name we’d never typed into the conversation?</p>
+          <p>The first lookup for “the listening device” hit the call limit.
+            In another new chat we used the full item name. One script read the links and found Nix in 15 seconds.</p>
+          <a class="text-link" href="#try-the-handoff">Try the handoff {{ partial "arrow.html" }}</a>
+        </div>
+      </div>
+      {{ partial "demo-shots.html" hugo.Data.demo.handoff }}
+    </div>
+  </section>
+
+  {{ with hugo.Data.demo.evidence }}
+    <section id="code-mode" class="section-shell section-pad" aria-labelledby="evidence-title">
+      <div class="section-heading section-heading--split">
+        <div>
+          <p class="eyebrow">{{ .eyebrow }}</p>
+          <h2 id="evidence-title">{{ .title }}</h2>
+        </div>
+        <div>
+          <p>{{ .text }}</p>
+          <a class="text-link" href="{{ relref $ "/features" }}#code-mode">Code Mode in the beta {{ partial "arrow.html" }}</a>
+        </div>
+      </div>
+      {{ partial "demo-shots.html" (slice .sources .search) }}
+    </section>
+  {{ end }}
+
+  <section id="try-it" class="story section-pad" aria-labelledby="try-title">
+    <div class="page-shell prose">
+      <p class="eyebrow">Try it yourself · Linux beta</p>
+      <h2 id="try-title">Two ways into Asterion</h2>
+      {{ .Content }}
+    </div>
+  </section>
+{{ end }}

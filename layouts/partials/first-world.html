@@ -1,9 +1,9 @@
-{{ $scene := hugo.Data.home.scene }}
+{{ $scene := hugo.Data.demo.scene }}
 {{ $poster := resources.Get "images/station.png" }}
 <figure class="premiere">
   <div class="premiere__player">
     <video controls muted playsinline preload="none" width="1080" height="840"
-           aria-label="From an empty station to a new chat: the listening device changes hands"
+           aria-label="Watch one prompt become a station, its factions and the people caught in a strike"
            aria-describedby="station-caption" poster="{{ $poster.RelPermalink }}" src="{{ "station.mp4" | relURL }}">
       <a href="{{ "station.mp4" | relURL }}">Watch the silent demo</a>
     </video>
@@ -13,21 +13,36 @@
     const video = document.querySelector(".premiere video");
     const start = video.nextElementSibling;
     start.hidden = false;
-    start.addEventListener("click", () => {
+    function playDemo() {
       video.scrollIntoView({ block: "center", behavior: "instant" });
       video.focus({ preventScroll: true });
       video.play().catch(() => { start.hidden = true; });
+    }
+    start.addEventListener("click", playDemo);
+    document.querySelector('a[href="#watch"]')?.addEventListener("click", event => {
+      event.preventDefault();
+      playDemo();
     });
     video.addEventListener("play", () => { start.hidden = true; });
   </script>
   <figcaption id="station-caption">
     <p class="eyebrow">Asterion Station · Development preview</p>
-    <h2>{{ $scene.title }}</h2>
-    {{ range $scene.beats }}
-      <p>{{ . }}</p>
+    {{ if .IsHome }}
+      <h2>{{ $scene.title }}</h2>
+    {{ else }}
+      <h1>{{ $scene.title }}</h1>
     {{ end }}
+    <p>{{ $scene.hook }}</p>
+    <p>{{ $scene.creation }}</p>
     <p class="premiere__note">{{ $scene.caption }}</p>
-    <a href="{{ $poster.RelPermalink }}">Open still</a> ·
-    <a href="{{ "station.mp4" | relURL }}">Watch full size</a>
+    {{ if .IsHome }}
+      <a class="text-link" href="{{ relref . "/demo" }}#opening">Explore the station &amp; get the prompt {{ partial "arrow.html" }}</a><br>
+      <a id="handoff" href="{{ relref . "/demo" }}#handoff">See the handoff</a> ·
+      <a id="code-mode" href="{{ relref . "/demo" }}#code-mode">Inspect the lookup</a>
+    {{ else }}
+      <a class="text-link" href="#try-it">Try it yourself {{ partial "arrow.html" }}</a><br>
+      <a href="{{ $poster.RelPermalink }}">Open still</a> ·
+      <a href="{{ "station.mp4" | relURL }}">Watch full size</a>
+    {{ end }}
   </figcaption>
 </figure>
