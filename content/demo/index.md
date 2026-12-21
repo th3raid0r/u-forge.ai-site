@@ -34,8 +34,8 @@ visible batch took 66 seconds. Names, links and timing will vary.
 1. Choose **Empty World**. Close **Your world is ready** without creating
    a location. [Select a tool-capable chat model](/download/#set-up-the-assistant).
 2. To require scripts like the ones in the film, open **File → Settings… →
-   Assistant**, set **Force Code Mode** to **Required** and save. In beta.2
-   this takes effect on the next message. Otherwise the model can choose
+   Assistant**, set **Force Code Mode** to **Required** and save. This takes
+   effect on the next Assistant turn. Otherwise the model can choose
    individual tools.
 3. Paste this into **Assistant** and press Enter. Keep the canvas open.
 

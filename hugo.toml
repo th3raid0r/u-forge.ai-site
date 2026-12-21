@@ -7,9 +7,9 @@ disableKinds = ["taxonomy", "term", "rss"]
 [params]
 description = "Local desktop worldbuilding for game masters and writers. Connect characters, places and secrets, with or without AI."
 githubURL = "https://github.com/th3raid0r/u-forge.ai"
-beta = "0.2.0-beta.2"
+beta = "0.2.0-beta.3"
 # Published source for the beta. Keep documentation reachable before the release goes live.
-docsURL = "https://github.com/th3raid0r/u-forge.ai/blob/888bc228bdb10d5879506809bfc277a824b7a2e6"
+docsURL = "https://github.com/th3raid0r/u-forge.ai/blob/5fb87832c32543f2f21d6db26b422be07970ab89"
 kofiURL = "https://ko-fi.com/P4U0251C4T"
 
 [sitemap]
