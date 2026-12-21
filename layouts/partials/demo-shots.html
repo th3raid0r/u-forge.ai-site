@@ -1,0 +1,9 @@
+<div class="story-grid">
+  {{ range . }}
+    {{ $shot := resources.Get .image }}
+    <figure>
+      <a href="{{ $shot.RelPermalink }}"><img loading="lazy" src="{{ $shot.RelPermalink }}" width="{{ $shot.Width }}" height="{{ $shot.Height }}" alt="{{ .alt }}"></a>
+      <figcaption>{{ .caption }}</figcaption>
+    </figure>
+  {{ end }}
+</div>

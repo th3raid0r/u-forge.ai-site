@@ -1,119 +1,67 @@
-eyebrow: Universe Forge · For tabletop GMs
-headline: Watch your world come to life.
+headline: Build your world
+accent: as you go.
 lede: >-
-  An asteroid station on strike. Just 36 hours of air. Ask the Assistant
-  to build it. Then change a fact by hand and start a new chat.
-  Who’s carrying the listening device now?
-primary_cta: Build your first world
-secondary_cta: Explore a sample
+  Universe Forge is a local desktop worldbuilding tool for game masters and writers.
+  Connect people, places and secrets. Find the promise you made last session or check who
+  knows what before you write the next chapter.
 
-scene:
-  alt: Maren Voss linked in gold to the Waystation Compact, below the Night Shift Strike.
-  title: The world survives the conversation.
-  beats:
-    - Rhea pockets a listening device. We hand it to a new courier in the editor without telling the Assistant.
-    - In a blank chat, we ask who has it. Watch the Assistant find a name we never typed into chat.
-  caption: "45-second silent edit · Second world, local AI. Creation took 7 min 8 sec. Waits cut, failed lookup included."
+invitation: Spend all weekend crafting fjords if you want to.
+sailing: Your players can still set sail on Friday night.
+why: >-
+  I love a whole weekend of prep. I also want to run a great game on the nights
+  I’ve got twenty minutes. I’m building Universe Forge for both.
 
-handoff:
-  - image: images/handoff.png
-    alt: Carried by Nix Copperwake. Owned by Meridian Extraction Holdings.
-    caption: The editor, after reopening the device. The carrier changed. The owner didn’t.
-  - image: images/answer.png
-    alt: The new chat names Meridian as owner and Nix as carrier, and cites the Union Office Listening Device.
-    caption: The answer in the new chat. Click the source to check the links. A model can still get the story wrong.
+bedtime:
+  title: “Dad, will you run a game?”
+  setup: >-
+    You haven’t played D&D in years. Now three little girls are coming downstairs
+    for ponies and princesses. Ask the AI Assistant for one small predicament you can
+    play before bedtime. Try this one.
+  question: “The princess’s pony came home wearing a crown. Where’s the princess?”
+  answer: “Dad. The pony *is* the princess.”
+  ending: >-
+    Well, of course she is. Add the pony as an actor. Save your daughter’s idea in
+    her background. Tomorrow, who gets to tell the king?
 
-features:
-  - title: Would you take a berth?
-    text: >-
-      The Waystation Compact has fuel for one short burn to Kestrel Anchorage.
-      Not enough for everyone. Follow the gold line to Maren Voss. She knows the
-      ship’s life-support scrubber is damaged. She hasn’t told them.
-      Warn the others or hunt for a spare?
-    link: See Maren’s secret
-    url: /images/maren.png
-  - title: The party skips the palace.
-    text: >-
-      They’ve hired a ferryman instead. Add him as an actor, link him to
-      the rebels and give him a reason to turn back. Next week, follow the
-      link from the rebels to find him again.
-    link: Try the editor
-    url: /download/#explore-a-sample
-  - title: Who heard the warning?
-    text: >-
-      Rhea told Bren only “Someone is listening.” Viewpoint highlights those
-      words, not the owner of the bug. A clue isn’t proof. What does Bren
-      do if the players accuse management?
-    link: See what Bren was told
-    url: /images/warning.png
-  - title: Who found it first?
-    text: >-
-      Nix carries the device now. The old note still says Rhea pocketed it.
-      When the players ask who found it, check the note as well as the
-      current link. They tell you two different things.
-    link: Check the handoff
-    url: "#handoff"
-  - title: A curse outlives its caster.
-    text: >-
-      In your setting, oaths can haunt houses. Give an oath its own record,
-      an expiry date and a link to the house. Your schema tells the editor
-      and the Assistant which fields and links are allowed.
-    link: Read about world definitions
-    url: https://github.com/th3raid0r/u-forge.ai/blob/main/docs/ontology-packages.md
-  - title: Another suspect walks in.
-    text: >-
-      Run the same character brief with a different name. A world macro
-      can look up the record without a new model reply. Check a script
-      before you run it — macros can also write.
-    link: See Code Mode and macros
-    url: "#code-mode"
+novel:
+  title: How did she know about the tunnel?
+  setup: >-
+    Chapter seventeen. Your detective makes straight for the tunnel by the river.
+    Did the miller tell her where it led?
+  action: >-
+    Keep the route in the miller’s private notes. Use **Shared with** to record
+    the tip. Select the miller, choose your detective in **Viewpoint** and
+    click **Why?** to see which part she heard.
+  secret: The tunnel runs under the river to the old mint.
+  clue: “Look beneath the third floorboard.”
+  ending: Does she need another clue? Or has she been here before?
 
-evidence:
-  eyebrow: Inside the Assistant · Development preview
-  title: How did it find Nix?
-  text: >-
-    Open a tool call to see what the Assistant read. In Code Mode it can
-    write a script to follow links. You can save a useful script as a macro
-    and run it again without another model reply. Review it first:
-    scripts can edit your world.
-  sources:
-    image: images/lookup.png
-    alt: The expanded run_js script resolves the device by name and checks owned_by and carried_by separately.
-    caption: >-
-      In the film, the full title worked. The script looked up the device
-      and followed two links. Only one led to the courier.
-  search:
-    image: images/search.png
-    alt: The ordinary search tool finds the Union Office Listening Device by keyword with no script.
-    caption: >-
-      Later we made Code Mode optional and asked for search tools only.
-      “Listening device” worked this time. One keyword search found the
-      item, and the reply distinguished Nix from Rhea.
-
-local:
-  eyebrow: A local desktop app
-  title: Your world is yours.
-  text: >-
-    Your campaign lives in SQLite on your computer. Build and edit the
-    graph, explore it and search by keyword without a model, a server or
-    an account. Viewpoint helps you reason about what an actor could know.
-    It’s a GM screen: private notes are still inspectable.
-  note: >-
-    Lemonade connects optional models for chat, semantic search and
-    reranking. An external server receives what you send. Even a local
-    server can forward chat history and tool results to a remote provider
-    if you enable remote chat.
+scenes:
+  - label: After a late shift
+    title: They skipped the dungeon.
+    text: >-
+      You’ve still got a paper due and the group chat is lighting up.
+      Pull up the ferryman they befriended last week. Follow his membership
+      link to the rebels. Tonight he’s at the landing with a boat full
+      of stolen uniforms. “Remember when I said I’d never ask you for a favor?”
+  - label: Mid-session · No AI needed
+    title: The captain or her sister?
+    text: >-
+      “I know we promised somebody safe passage.” Search Words for
+      *passage*. Open the event and read the promise you wrote down:
+      the captain’s sister, as far as the border. Now the captain
+      wants to come too. What do you tell her?
+  - label: Your first game
+    title: “Fine, I’ll run it.”
+    text: >-
+      Everybody wants to play. Nobody wants to run it. Start with one place
+      and two people in the editor. The last train is leaving. The conductor
+      wants the doors shut. A kid on the platform wants them held for a ghost.
+      Ask your friends, “Who’s got a foot in the door?”
 
 roadmap:
-  eyebrow: Looking ahead
   title: When did we promise that?
   text: >-
-    Imagine following a promise back to the night your players made it,
-    hearing who said it, seeing the crossing on a map and checking the
-    page of the rulebook you used. That’s where we want to take Universe Forge.
-
-closing:
-  eyebrow: Start a world
-  title: What will your players ask?
-  text: >-
-    Start with a blank canvas or explore the Linux beta’s sample without a model.
+    Imagine finding the moment your players made a promise, deciding what
+    to keep from the conversation and seeing who it affects on the map.
+    Less time piecing together last Friday. More time playing this Friday.

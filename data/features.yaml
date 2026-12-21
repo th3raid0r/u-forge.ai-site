@@ -1,0 +1,61 @@
+groups:
+  - title: World editor
+    id: editor
+    requirement: No model
+    items:
+      - name: Visual editor & relationships
+        text: Put people, places and events on a canvas. Edit a record in Details and follow a link in either direction, from a faction to its members or from a member back to the faction.
+      - name: Character Viewpoint & shared clues
+        text: Check what a character could know. Link a secret to one recipient and record the words they heard. Viewpoint shows the clue separately from its source. The GM can still inspect private material, so this isn’t a player-safe screen.
+        image: images/viewpoint.png
+        link: See an example
+      - name: Custom types & world rules
+        text: Give a ghost story its own rules. An oath could have an expiry date and haunt a house. Import definitions (a schema) to set the types, fields and relationships the editor and Assistant can use.
+        doc: docs/ontology-packages.md
+        link: Define and share rules
+
+  - title: Search
+    id: search
+    requirement: No model for keywords
+    items:
+      - name: Keyword search
+        text: Find a name or a distinctive word with Words. Open a match to check the original record and its relationships.
+      - name: Semantic & hybrid search · Model required
+        text: Look for related ideas even if the wording differs. An embedding model makes that comparison possible. Hybrid search combines it with keyword matches. An optional reranking model can reorder the results.
+
+  - title: Assistant
+    id: assistant
+    requirement: Chat model required
+    items:
+      - name: Ideas & authoring
+        text: Ask for an opening scene. With a tool-capable model, ask the Assistant to look up facts, add characters or connect them. Check World changes for saved edits and refused calls. Stopping a reply doesn’t undo saved work.
+      - name: Source links
+        text: Click a cited name to open its record in Details. Check the conclusion yourself. Cited records can still open from a saved conversation offline if they still exist.
+      - name: Code Mode
+        id: code-mode
+        text: Have a tool-capable model trace several links in one short JavaScript program. Expand run_js to inspect the script and results. Scripts can write to your world.
+        doc: docs/assistant.md
+        link: Try Code Mode
+      - name: Reusable macros · No new model call
+        text: Save a useful script as a world macro or use a built-in one. With a Code Mode Assistant connected, run a character brief again with another name. Check the script before you run it.
+      - name: Local & remote models
+        text: Choose models through Lemonade. An external server receives what you send. Even a local server can forward chat history and tool results to a remote provider if you enable remote chat.
+        doc: docs/manual-routing-policy.md
+        link: Review model settings
+
+  - title: Storage & sharing
+    id: storage
+    requirement: No model
+    items:
+      - name: Local storage & backups
+        text: Your world lives in SQLite on your computer. No account needed. Make an offline checkpoint to recover the graph. Back up chat and portraits separately.
+        doc: docs/graph-checkpoint.md
+        link: Make a checkpoint
+      - name: Import & export records
+        text: Exchange simple records as JSONL. Import matches names. Export can’t carry links to individual entries such as a specific secret, or notes on a relationship. This isn’t a backup.
+        doc: .rulesdir/json-data-formats.mdc
+        link: Check the format
+      - name: World handoff
+        text: Give another GM a playable copy of a saved world built with the bundled u-forge-default-v1 rules. It includes private facts, but not chats or portraits. Import into a fresh profile, not an existing campaign.
+        doc: docs/world-handoff.md
+        link: Move a world

@@ -1,9 +1,19 @@
 proposals:
-  - title: A timeline
-    summary: Follow an oath from the era it was sworn in to the hearing that finally settled it.
-  - title: A world map
-    summary: Use location links you already made to put places and their inhabitants on a map.
-  - title: Session transcripts
-    summary: Identify speakers and find the moment at the table when somebody actually made that promise.
-  - title: Rules from PDFs
-    summary: Link a ruling to the passage and page it came from, alongside the house rule that changed it.
+  - phase: Before play
+    title: World turns
+    summary: While the party is away, what might the factions do? Use their goals to suggest developments for next session. Maybe the rebels have bought the ferry. You decide which moves fit, which to change and which never happened.
+  - phase: Before play
+    title: Maps
+    summary: Start with places and location links you’ve already recorded instead of copying a cast list onto a blank map. See who lives along the river. You place the crossing and decide what lies beyond it.
+  - phase: During play
+    title: Knowledge checks
+    summary: A dockworker who heard a rumor might deserve an easier roll than a stranger. Show the relationships, encounters and clues behind a suggested difficulty adjustment. The table keeps the DC, the roll and the chance to surprise everyone.
+  - phase: During play
+    title: PDF import & rules references
+    summary: Bring in rulebooks and purchased adventures. Follow a reference to the exact page and see the house rule that changes it. Spend less time hunting through PDFs and make the ruling that suits your table.
+  - phase: After play
+    title: Session transcription & integration
+    summary: Find the moment someone promised safe passage in a transcript, check who said it and review the surrounding conversation. Connect it to the people and places it changes. The GM decides what becomes established fact.
+  - phase: After play
+    title: Timelines
+    summary: Follow an oath from the day it was sworn to the hearing that settled it, using events already in your world. Put the pieces in order without rewriting the session log. You decide where disputed dates belong or leave them open.

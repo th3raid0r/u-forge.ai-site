@@ -1,131 +1,115 @@
 {{ define "main" }}
   {{ $home := hugo.Data.home }}
-  <div class="ambient" aria-hidden="true"></div>
+  {{ $download := relref . "/download" }}
+  {{ $features := relref . "/features" }}
 
-  <section class="hero section-shell" aria-labelledby="hero-title">
-    <div>
-      <p class="eyebrow eyebrow--brand"><span></span>{{ $home.eyebrow }}</p>
-      <h1 id="hero-title">{{ $home.headline }}</h1>
-    </div>
-    <div class="hero__copy">
-      <p class="hero__lede">{{ $home.lede }}</p>
-      <div class="hero__actions">
-        <a class="button button--primary" href="{{ relref . "/download" }}">{{ $home.primary_cta }} {{ partial "arrow.html" }}</a>
-        <a class="button button--secondary" href="{{ relref . "/download" }}#explore-a-sample">{{ $home.secondary_cta }}</a>
-      </div>
-      <p class="hero__meta"><span aria-hidden="true"></span> Linux x86_64 · Local desktop app · AI optional</p>
-    </div>
-
-    {{ partial "first-world.html" . }}
-  </section>
-
-  <section id="handoff" class="story section-pad" aria-labelledby="handoff-title">
+  <section class="hero" aria-labelledby="hero-title">
+    {{ with resources.Get "images/fjord.webp" }}
+      <img class="hero__art" src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="" fetchpriority="high">
+    {{ end }}
     <div class="section-shell">
-      <div class="section-heading section-heading--split">
-        <div>
-          <p class="eyebrow">The handoff · Asterion Station</p>
-          <h2 id="handoff-title">Meet Nix Copperwake.</h2>
+      <div class="hero__copy">
+        <p class="eyebrow eyebrow--brand"><span></span>Universe Forge</p>
+        <h1 id="hero-title">{{ $home.headline }} <em>{{ $home.accent }}</em></h1>
+        <p class="hero__lede">{{ $home.lede }}</p>
+        <div class="hero__actions">
+          <a class="button button--primary" href="{{ $download }}">Try the Linux beta {{ partial "arrow.html" }}</a>
+          <a class="button button--secondary" href="#watch"><span aria-hidden="true">▶</span> Watch demo · 45s</a>
         </div>
-        <div>
-          <p>We saved Nix by hand. The first chat lookup for “the listening device” hit the call limit.
-            In another new chat, we used the full item name. One script read the links and found Nix in 15 seconds.</p>
-          <a class="text-link" href="{{ relref . "/download" }}#try-the-handoff">Try the handoff {{ partial "arrow.html" }}</a>
-        </div>
-      </div>
-      <div class="story-grid">
-        {{ range $home.handoff }}
-          {{ $shot := resources.Get .image }}
-          <figure>
-            <a href="{{ $shot.RelPermalink }}"><img loading="lazy" src="{{ $shot.RelPermalink }}" width="{{ $shot.Width }}" height="{{ $shot.Height }}" alt="{{ .alt }}"></a>
-            <figcaption>{{ .caption }}</figcaption>
-          </figure>
-        {{ end }}
+        <p class="hero__meta"><span aria-hidden="true"></span> Linux x86_64 · No account · AI optional</p>
       </div>
     </div>
   </section>
 
-  <section class="section-shell section-pad" id="features" aria-labelledby="features-title">
-    <p class="eyebrow">At the table · In the beta</p>
-    <h2 id="features-title">What do your players do next?</h2>
-    <div class="scenes">
-      {{ range $home.features }}
+  <section class="invitation story">
+    <div class="section-shell">
+      <h2>{{ $home.invitation }} <em>{{ $home.sailing }}</em></h2>
+      <p>{{ $home.why }}</p>
+    </div>
+  </section>
+
+  <div class="section-shell">
+    <div id="watch" class="demo-opening">
+      {{ partial "first-world.html" . }}
+    </div>
+    {{ with $home.bedtime }}
+      <article class="spotlight section-pad" id="bedtime">
+        <div>
+          <p class="eyebrow">Twenty minutes before bedtime</p>
+          <h2>{{ .title }}</h2>
+          <p>{{ .setup }}</p>
+          <a class="text-link" href="{{ $download }}#set-up-the-assistant">Ask for an idea {{ partial "arrow.html" }}</a>
+        </div>
+        <div class="dialogue">
+          <p>{{ .question }}</p>
+          <p>{{ .answer | markdownify }}</p>
+          <p>{{ .ending }}</p>
+        </div>
+      </article>
+    {{ end }}
+    {{ with $home.novel }}
+      <article class="spotlight section-pad" id="chapter-seventeen">
+        <div>
+          <p class="eyebrow">Writing a mystery · No AI needed</p>
+          <h2>{{ .title }}</h2>
+          <p>{{ .setup }}</p>
+          <p>{{ .action | markdownify }}</p>
+          <a class="text-link" href="{{ $features }}#editor">Explore Viewpoint {{ partial "arrow.html" }}</a>
+        </div>
+        <div class="manuscript">
+          <p class="eyebrow">The miller’s secret</p>
+          <p>{{ .secret }}</p>
+          <p class="eyebrow">What the detective heard</p>
+          <p>{{ .clue }}</p>
+          <p>{{ .ending }}</p>
+        </div>
+      </article>
+    {{ end }}
+    <section class="scenes section-pad" aria-label="At the table">
+      {{ range $home.scenes }}
         <article>
+          <p class="eyebrow">{{ .label }}</p>
           <h3>{{ .title }}</h3>
-          <p>{{ .text }}</p>
-          <a class="text-link" href="{{ .url | relURL }}">{{ .link }} {{ partial "arrow.html" }}</a>
+          <p>{{ .text | markdownify }}</p>
         </article>
       {{ end }}
-    </div>
-  </section>
-
-  {{ with $home.evidence }}
-    <section id="code-mode" class="story section-pad" aria-labelledby="evidence-title">
-      <div class="section-shell">
-        <div class="section-heading section-heading--split">
-          <div>
-            <p class="eyebrow">{{ .eyebrow }}</p>
-            <h2 id="evidence-title">{{ .title }}</h2>
-          </div>
-          <div>
-            <p>{{ .text }}</p>
-            <a class="text-link" href="{{ site.Params.githubURL }}/blob/main/docs/assistant.md">Read about Code Mode {{ partial "arrow.html" }}</a>
-          </div>
-        </div>
-        <div class="story-grid">
-          {{ range slice .sources .search }}
-            {{ $shot := resources.Get .image }}
-            <figure>
-              <a href="{{ $shot.RelPermalink }}"><img src="{{ $shot.RelPermalink }}" width="{{ $shot.Width }}" height="{{ $shot.Height }}" alt="{{ .alt }}" loading="lazy"></a>
-              <figcaption>{{ .caption }}</figcaption>
-            </figure>
-          {{ end }}
-        </div>
-      </div>
     </section>
-  {{ end }}
+  </div>
 
-  <section id="local-first" class="local-first section-shell section-pad" aria-labelledby="local-title">
-    <div class="local-first__visual" aria-hidden="true">
-      <div class="vault">
-        <div class="vault__ring"></div>
-        <div class="vault__core">{{ partial "world-mark.html" . }}</div>
+  <section id="features" class="story section-pad">
+    <div id="local-first" class="section-shell section-heading--split">
+      <div>
+        <p class="eyebrow">Features · Linux beta</p>
+        <h2>Your world lives on your computer.</h2>
+        <a class="text-link" href="{{ $features }}">See all features {{ partial "arrow.html" }}</a>
       </div>
-    </div>
-    <div class="local-first__copy">
-      <p class="eyebrow">{{ $home.local.eyebrow }}</p>
-      <h2 id="local-title">{{ $home.local.title }}</h2>
-      <p>{{ $home.local.text }}</p>
-      <div class="local-note">
-        <span aria-hidden="true">✦</span>
-        <p>{{ $home.local.note }}</p>
-      </div>
-    </div>
-  </section>
-
-  <section id="roadmap" class="roadmap-preview section-pad">
-    <div class="section-shell">
-      <div class="section-heading section-heading--split">
-        <div>
-          <p class="eyebrow">{{ $home.roadmap.eyebrow }}</p>
-          <h2>{{ $home.roadmap.title }}</h2>
-        </div>
-        <div>
-          <p>{{ $home.roadmap.text }}</p>
-          <a class="text-link" href="{{ relref . "/roadmap" }}">Explore the full roadmap {{ partial "arrow.html" }}</a>
-        </div>
+      <div>
+        <p>Connect your cast on a canvas, search by keyword and check a character’s Viewpoint.
+          Your world lives in a local SQLite database. No model or server required.</p>
+        <p>Add models through Lemonade for semantic search and the Assistant.
+          Remote processing can send chat history and tool results to a provider.</p>
       </div>
     </div>
   </section>
 
-  <section class="closing section-shell section-pad" aria-labelledby="closing-title">
+  <section id="roadmap" class="section-shell section-pad section-heading--split">
+    <div>
+      <p class="eyebrow">On the horizon</p>
+      <h2>{{ $home.roadmap.title }}</h2>
+    </div>
+    <div>
+      <p>{{ $home.roadmap.text }}</p>
+      <a class="text-link" href="{{ relref . "/roadmap" }}">Explore the roadmap {{ partial "arrow.html" }}</a>
+    </div>
+  </section>
+
+  <section class="closing section-shell" aria-label="Get started">
     <div class="closing__inner">
-      <div class="closing__constellation" aria-hidden="true"></div>
-      <p class="eyebrow">{{ $home.closing.eyebrow }}</p>
-      <h2 id="closing-title">{{ $home.closing.title }}</h2>
-      <p>{{ $home.closing.text }}</p>
+      <h2>Start with one place.</h2>
+      <p>Give somebody a reason to go there. The rest can wait.</p>
       <div class="hero__actions hero__actions--center">
-        <a class="button button--primary" href="{{ relref . "/download" }}">{{ $home.primary_cta }} {{ partial "arrow.html" }}</a>
-        <a class="button button--secondary" href="{{ site.Params.githubURL }}">View on GitHub</a>
+        <a class="button button--primary" href="{{ $download }}">Try the Linux beta {{ partial "arrow.html" }}</a>
+        <a class="button button--secondary" href="{{ $download }}#explore-a-sample">Explore a sample</a>
       </div>
     </div>
   </section>

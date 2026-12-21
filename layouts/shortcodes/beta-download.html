@@ -1,4 +1,9 @@
+{{ $version := site.Params.beta }}
+{{ $image := printf "%s/releases/download/v%s/u-forge-%s-x86_64.AppImage" site.Params.githubURL $version $version }}
 <div class="download-actions">
-  <a class="button button--primary" href="{{ site.Params.appImageURL }}">Download AppImage {{ partial "arrow.html" }}</a>
-  <a class="button button--secondary" href="{{ site.Params.appImageURL }}.sha256">SHA-256 checksum</a>
+  <a class="button button--primary" href="{{ $image }}">Download v{{ $version }} AppImage {{ partial "arrow.html" }}</a>
+  <a class="button button--secondary" href="{{ $image }}.sha256">SHA-256 checksum</a>
 </div>
+<p><a href="{{ site.Params.githubURL }}/releases/tag/v{{ $version }}">Release notes</a> ·
+  <a href="{{ site.Params.docsURL }}/COMPAT.md">Compatibility</a> ·
+  <a href="{{ site.Params.docsURL }}/BUILD.md">Build from source</a></p>

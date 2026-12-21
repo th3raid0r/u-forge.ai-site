@@ -1,0 +1,39 @@
+{{ define "main" }}
+  <div class="ambient ambient--interior" aria-hidden="true"></div>
+  <article class="page-shell page-shell--wide">
+    <header class="page-hero">
+      <p class="eyebrow">Universe Forge · Linux v{{ site.Params.beta }}</p>
+      <h1>{{ .Title }}</h1>
+      <p class="page-hero__lede">Build, search and explore a world without a model. Add one if you want to search by meaning or work with the Assistant.</p>
+      <nav class="jump-links" aria-label="Feature groups">
+        {{ range hugo.Data.features.groups }}
+          <a href="#{{ .id }}">{{ .title }}</a>
+        {{ end }}
+      </nav>
+    </header>
+    {{ range hugo.Data.features.groups }}
+      <section class="feature-group" id="{{ .id }}">
+        <div>
+          <p class="eyebrow">{{ .requirement }}</p>
+          <h2>{{ .title }}</h2>
+        </div>
+        <dl>
+          {{ range .items }}
+            <div{{ with .id }} id="{{ . }}"{{ end }}>
+              <dt>{{ .name }}</dt>
+              <dd>{{ .text }}
+                {{ if .doc }}<a href="{{ site.Params.docsURL }}/{{ .doc }}">{{ .link }}</a>{{ end }}
+                {{ if .image }}<a href="{{ .image | relURL }}">{{ .link }}</a>{{ end }}
+              </dd>
+            </div>
+          {{ end }}
+        </dl>
+      </section>
+    {{ end }}
+    <aside class="roadmap-note">
+      <p class="eyebrow">Development preview</p>
+      <p>The <a href="{{ relref . "/demo" }}">45-second film</a> shows an earlier development build. The features above are in the beta. For ideas that haven’t shipped, <a href="{{ relref . "/roadmap" }}">see the roadmap</a>.</p>
+      <a class="button button--primary" href="{{ relref . "/download" }}">Try the Linux beta {{ partial "arrow.html" }}</a>
+    </aside>
+  </article>
+{{ end }}
