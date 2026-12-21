@@ -21,7 +21,7 @@ bedtime:
   answer: “Dad. The pony *is* the princess.”
   ending: >-
     Well, of course she is. Add the pony as an actor. Save your daughter’s idea in
-    her background. Tomorrow, who gets to tell the king?
+    the pony’s background. Tomorrow, who gets to tell the king?
 
 novel:
   title: How did she know about the tunnel?
@@ -29,8 +29,8 @@ novel:
     Chapter seventeen. Your detective makes straight for the tunnel by the river.
     Did the miller tell her where it led?
   action: >-
-    Keep the route in the miller’s private notes. Use **Shared with** to record
-    the tip. Select the miller, choose your detective in **Viewpoint** and
+    Save the route as one of the miller’s private **Secrets**. Use **Shared with**
+    to link that secret to the detective and record just the tip. Select the miller, choose your detective in **Viewpoint** and
     click **Why?** to see which part she heard.
   secret: The tunnel runs under the river to the old mint.
   clue: “Look beneath the third floorboard.”

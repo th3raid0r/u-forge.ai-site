@@ -8,7 +8,7 @@ layout = "demo"
 **Demo World** to inspect the finished example, or **Empty World** to build
 your own. Use a fresh profile for each.
 
-### Explore the saved world · No model
+### Explore the saved world · No model {#explore-the-saved-world}
 
 Choose **Demo World → Start exploring**. The beta’s saved version includes
 the later additions: **15 items and 36 relationships**. Open **The Hub
@@ -49,6 +49,11 @@ Expand **run_js** to see the script and its results. Check **World changes**
 for saved edits and refused calls.
 
 ## Try the handoff
+
+Use the station you [built from an Empty World](#build-the-station) with
+the Assistant. **Demo World already includes the device and courier.**
+If you chose that option, [inspect the saved handoff without a model](#explore-the-saved-world)
+instead.
 
 1. Use your cast’s names: *The station engineer found a listening device in
    the union office and pocketed it. Management owns it. Add the device and
