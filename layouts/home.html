@@ -14,7 +14,7 @@
         <p class="hero__lede">{{ $home.lede }}</p>
         <div class="hero__actions">
           <a class="button button--primary" href="{{ $download }}">Try the Linux beta {{ partial "arrow.html" }}</a>
-          <a class="button button--secondary" href="#watch"><span aria-hidden="true">▶</span> Watch demo · 45s</a>
+          <a class="button button--secondary" href="#watch"><span aria-hidden="true">▶</span> Watch demo · {{ hugo.Data.demo.scene.seconds }}s</a>
         </div>
         <p class="hero__meta"><span aria-hidden="true"></span> Linux x86_64 · No account · AI optional</p>
       </div>

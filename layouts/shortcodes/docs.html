@@ -1,1 +1,1 @@
-{{- printf "%s/%s" site.Params.docsURL (.Get 0) -}}
+{{- printf "%s/blob/v%s/%s" site.Params.githubURL site.Params.beta (.Get 0) -}}

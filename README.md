@@ -26,8 +26,9 @@ Generated files are written to `public/` and are not committed.
 - Structured homepage copy and roadmap entries live in `data/`.
 - Templates live in `layouts/`; the site intentionally has no third-party theme.
 - Source styles and product imagery live in `assets/` and are processed by Hugo.
-- Future screenshot and stock-image needs are documented in
-  [`docs/visual-assets.md`](docs/visual-assets.md).
+- The film lives in `static/`. See the [capture notes](docs/visual-assets.md)
+  and follow the [repository refresh skill](.agents/skills/refresh-site/SKILL.md)
+  to update the whole site, including the demo and release links.
 
 The website owns its public copy. Product facts were initially adapted from the
 application repository but are not synchronized during builds.

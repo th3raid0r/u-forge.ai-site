@@ -4,11 +4,11 @@ groups:
     requirement: No model
     items:
       - name: Visual editor & relationships
-        text: Put people, places and events on a canvas. Edit a record in Details and follow a link in either direction, from a faction to its members or from a member back to the faction.
+        text: Spot people, places and events by their shapes and colors on the canvas. Portraits keep a small type marker. Edit a record in Details and follow a link in either direction, from a faction to its members or from a member back to the faction.
       - name: Character Viewpoint & shared clues
         text: Check what a character could know. Link a secret to one recipient and record the words they heard. Viewpoint shows the clue separately from its source. The GM can still inspect private material, so this isn’t a player-safe screen.
         image: images/viewpoint.png
-        link: See an example
+        link: See what the Breath Guild told Corin
       - name: Custom types & world rules
         text: Give a ghost story its own rules. An oath could have an expiry date and haunt a house. Import definitions (a schema) to set the types, fields and relationships the editor and Assistant can use.
         doc: docs/ontology-packages.md
@@ -31,6 +31,8 @@ groups:
         text: Ask for an opening scene. With a tool-capable model, ask the Assistant to look up facts, add characters or connect them. Check World changes for saved edits and refused calls. Stopping a reply doesn’t undo saved work.
       - name: Source links
         text: Click a cited name to open its record in Details. Check the conclusion yourself. Cited records can still open from a saved conversation offline if they still exist.
+      - name: Assistant modes
+        text: Choose Tool for individual graph tools without scripts, Hybrid to also allow scripts when available, or Code to require a successful script. Change modes in File → Settings → Assistant.
       - name: Code Mode
         id: code-mode
         text: Have a tool-capable model trace several links in one short JavaScript program. Expand run_js to inspect the script and results. Scripts can write to your world.

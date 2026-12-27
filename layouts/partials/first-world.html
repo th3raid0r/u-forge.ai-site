@@ -1,32 +1,42 @@
 {{ $scene := hugo.Data.demo.scene }}
-{{ $poster := resources.Get "images/station.png" }}
+{{ $poster := resources.Get $scene.poster }}
+{{ $film := $scene.film | relURL }}
 <figure class="premiere">
   <div class="premiere__player">
     <video controls muted playsinline preload="none" width="1080" height="840"
-           aria-label="Watch one prompt become a station, its factions and the people caught in a strike"
-           aria-describedby="station-caption" poster="{{ $poster.RelPermalink }}" src="{{ "station.mp4" | relURL }}">
-      <a href="{{ "station.mp4" | relURL }}">Watch the silent demo</a>
+           aria-label="Watch Kestrel Station take shape in Code Mode with thinking off"
+           aria-describedby="station-caption" poster="{{ $poster.RelPermalink }}" src="{{ $film }}">
+      <a href="{{ $film }}">Watch the silent demo</a>
     </video>
-    <button type="button" hidden>▶ &nbsp; Watch · 45s</button>
+    <button type="button" hidden>▶ &nbsp; Watch · {{ $scene.seconds }}s</button>
   </div>
   <script type="module">
     const video = document.querySelector(".premiere video");
     const start = video.nextElementSibling;
+    video.controls = false;
     start.hidden = false;
     function playDemo() {
+      start.hidden = true;
+      video.controls = true;
       video.scrollIntoView({ block: "center", behavior: "instant" });
       video.focus({ preventScroll: true });
-      video.play().catch(() => { start.hidden = true; });
+      video.play().catch(() => {
+        video.controls = false;
+        start.hidden = false;
+        start.focus({ preventScroll: true });
+      });
     }
     start.addEventListener("click", playDemo);
     document.querySelector('a[href="#watch"]')?.addEventListener("click", event => {
       event.preventDefault();
       playDemo();
     });
-    video.addEventListener("play", () => { start.hidden = true; });
+    video.addEventListener("click", () => {
+      if (!video.controls) playDemo();
+    });
   </script>
   <figcaption id="station-caption">
-    <p class="eyebrow">Asterion Station · Development preview</p>
+    <p class="eyebrow">Kestrel Station · Beta 4</p>
     {{ if .IsHome }}
       <h2>{{ $scene.title }}</h2>
     {{ else }}
@@ -34,15 +44,15 @@
     {{ end }}
     <p>{{ $scene.hook }}</p>
     <p>{{ $scene.creation }}</p>
-    <p class="premiere__note">{{ $scene.caption }}</p>
+    <p class="premiere__note">{{ $scene.seconds }}s · {{ $scene.caption }}</p>
     {{ if .IsHome }}
       <a class="text-link" href="{{ relref . "/demo" }}#opening">Explore the station &amp; get the prompt {{ partial "arrow.html" }}</a><br>
-      <a id="handoff" href="{{ relref . "/demo" }}#handoff">See the handoff</a> ·
-      <a id="code-mode" href="{{ relref . "/demo" }}#code-mode">Inspect the lookup</a>
+      <a href="{{ relref . "/demo" }}#thinking">Compare thinking on and off</a>
     {{ else }}
       <a class="text-link" href="#try-it">Try it yourself {{ partial "arrow.html" }}</a><br>
-      <a href="{{ $poster.RelPermalink }}">Open still</a> ·
-      <a href="{{ "station.mp4" | relURL }}">Watch full size</a>
+      <a href="{{ $poster.RelPermalink }}">Open the graph</a> ·
+      <a href="{{ $film }}">Watch full size</a><br>
+      <a href="#thinking">Compare thinking on and off</a>
     {{ end }}
   </figcaption>
 </figure>
