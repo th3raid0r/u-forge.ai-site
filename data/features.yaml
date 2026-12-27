@@ -8,7 +8,7 @@ groups:
       - name: Character Viewpoint & shared clues
         text: Check what a character could know. Link a secret to one recipient and record the words they heard. Viewpoint shows the clue separately from its source. The GM can still inspect private material, so this isn’t a player-safe screen.
         image: images/viewpoint.png
-        link: See an example
+        link: See what the Breath Guild told Corin
       - name: Custom types & world rules
         text: Give a ghost story its own rules. An oath could have an expiry date and haunt a house. Import definitions (a schema) to set the types, fields and relationships the editor and Assistant can use.
         doc: docs/ontology-packages.md

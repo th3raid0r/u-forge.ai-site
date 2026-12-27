@@ -1,5 +1,5 @@
 scene:
-  alt: Maren Voss linked in gold to the Waystation Compact, below the Night Shift Strike.
+  alt: Gold lines connect engineer Elias Kerr to the Breath Guild, his logbook and the life-support deck called the Lungs.
   title: From a blank canvas to tonight’s game.
   hook: >-
     The miners are on strike. Management says the air leak is fixed.
@@ -8,18 +8,26 @@ scene:
   creation: >-
     In 7 minutes and 8 seconds, one prompt gave us three factions, five places
     and a web of people with reasons to keep quiet. Where would you start?
-  caption: "45-second silent edit · Our second world, built with local AI. Waits cut, failed lookup included."
+  caption: "45-second silent film · Beta 3, waits cut, failed lookup included. Cover image from a fresh beta 4 run."
+
+creation:
+  - image: images/kestrel-start.png
+    alt: Three purple faction shields and a green peak for Kestrel Station, before any links appear.
+    caption: About 40 seconds in, the station and three factions were on the canvas. Four people came next, then four places.
+  - image: images/kestrel-links.png
+    alt: The strike, the oxygen leak and the discovery in Tunnel 7-C connect the miners, management and the Quiet Choir.
+    caption: Three minutes in, the graph had 16 items and 42 links. One property edit was refused. The reply finished at 3 minutes 23 seconds.
 
 handoff:
   - image: images/handoff.png
-    alt: Carried by Nix Copperwake. Owned by Meridian Extraction Holdings.
-    caption: The editor, after reopening the device. The carrier changed. The owner didn’t.
+    alt: The device’s relationships show Nix Copperwake as carrier and Meridian Extraction Group as owner.
+    caption: After we reopened the device, Nix had it. Meridian still owned it.
   - image: images/answer.png
-    alt: The new chat names Meridian as owner and Nix as carrier, and cites the Union Office Listening Device.
-    caption: The answer in the new chat. Click the source to check the links. A model can still get the story wrong.
+    alt: The Assistant finds the link to Nix but also flags a note that still names Elias Kerr as the carrier.
+    caption: The new chat found Nix and flagged a contradiction. The old summary still said Kerr had it.
 
 evidence:
-  eyebrow: Inside the Assistant · Development preview
+  eyebrow: Inside the Assistant · Beta 4
   title: How did it find Nix?
   text: >-
     Open a tool call to see what the Assistant read. In Code Mode it can
@@ -28,14 +36,13 @@ evidence:
     scripts can edit your world.
   sources:
     image: images/lookup.png
-    alt: The expanded run_js script resolves the device by name and checks owned_by and carried_by separately.
+    alt: A run_js script reads the device and its relationships. The result includes owned_by and carried_by.
     caption: >-
-      In the film, the full title worked. The script looked up the device
-      and followed two links. Only one led to the courier.
+      The script reads the device and follows its links. The owner and
+      carrier have different IDs. No edits were made.
   search:
     image: images/search.png
-    alt: The ordinary search tool finds the Union Office Listening Device by keyword with no script.
+    alt: A script searches for “listening” and finds the Union Office Listening Device first.
     caption: >-
-      Later we made Code Mode optional and asked for search tools only.
-      “Listening device” worked this time. One keyword search found the
-      item, and the reply distinguished Nix from Rhea.
+      We didn’t give the full name. A keyword search for “listening”
+      turned up the device and the old note about Kerr.

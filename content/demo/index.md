@@ -27,16 +27,15 @@ does he believe them?
 
 ### Build the station · With a model {#build-the-station}
 
-The film shows a **development build**, not the beta AppImage. We ran
+The film shows a **beta 3 development build**. We ran
 Qwen4-35B-A3B-GGUF locally on a Radeon 8060S with cached models. The first
 visible batch took 66 seconds. Names, links and timing will vary.
 
 1. Choose **Empty World**. Close **Your world is ready** without creating
    a location. [Select a tool-capable chat model](/download/#set-up-the-assistant).
-2. To require scripts like the ones in the film, open **File → Settings… →
-   Assistant**, set **Force Code Mode** to **Required** and save. This takes
-   effect on the next Assistant turn. Otherwise the model can choose
-   individual tools.
+2. In **File → Settings… → Assistant**, choose **Code** under **Assistant mode**
+   and save. On beta 3, set **Force Code Mode** to **Required** instead.
+   The change applies to the next turn.
 3. Paste this into **Assistant** and press Enter. Keep the canvas open.
 
 {{< prompt >}}The miners on an asteroid station just went on strike. Management says the oxygen leak is fixed. The night shift knows we have 36 hours of air left. Build this station in my world. Give me three factions, their leaders, a station engineer, and a few places the players can visit. Give each faction a reason to keep the truth quiet. Connect the people, places and motives. Leave the ending open.{{< /prompt >}}
@@ -68,8 +67,9 @@ instead.
    Ask: *Who owns the Union Office Listening Device, and who has it right
    now? Check the world records, cite your sources and leave everything unchanged.*
 
-Use **your item’s exact name**. Our first lookup for “the listening device”
-hit the call limit. Click the source and check the links yourself. After a
+Use **your item’s exact name**. In the beta 3 film, the first lookup for
+“the listening device” hit the call limit. Click the source and check the
+links yourself. After a
 restart the model got both names right but mixed up who originally found it.
 
 [Check sources and run a reusable macro]({{< docs "docs/assistant.md" >}}) ·

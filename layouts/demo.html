@@ -21,18 +21,36 @@
     </div>
   </section>
 
+  <section class="section-shell section-pad" aria-labelledby="creation-title">
+    <div class="section-heading section-heading--split">
+      <div>
+        <p class="eyebrow">Same prompt · Beta 4</p>
+        <h2 id="creation-title">This time the station sings.</h2>
+      </div>
+      <div>
+        <p>In Tunnel 7-C, miners kneel with their hands pressed to a crystal.
+          Sister Lenn opens her eyes. “You hear it too, don’t you? The station singing?”</p>
+        <p>We put the same prompt into an empty world with <strong>Use thinking</strong> off.
+          Here’s how Kestrel Station took shape in Code Mode with Qwen4-35B-A3B running locally on Gufo.</p>
+      </div>
+    </div>
+    {{ partial "demo-shots.html" hugo.Data.demo.creation }}
+  </section>
+
   <section id="handoff" class="story section-pad" aria-labelledby="handoff-title">
     <div class="section-shell">
       <div class="section-heading section-heading--split">
         <div>
-          <p class="eyebrow">The handoff</p>
+          <p class="eyebrow">The handoff · Beta 4</p>
           <h2 id="handoff-title">The world survives the conversation.</h2>
         </div>
         <div>
-          <p>Rhea pocketed a listening device. We added a courier, Nix Copperwake, by hand and gave it to them.
-            Could a fresh chat find a name we’d never typed into the conversation?</p>
-          <p>The first lookup for “the listening device” hit the call limit.
-            In another new chat we used the full item name. One script read the links and found Nix in 15 seconds.</p>
+          <p>With thinking on, the first batch took over six minutes. After a few false starts,
+            Anvil Rock Station had 20 items and 60 links. That’s engineer Elias Kerr on the cover.</p>
+          <p>We asked the Assistant to give Kerr a listening device. Then we added a courier by hand
+            and changed who carried it. We never typed the courier’s name into chat.</p>
+          <p>“Who owns the listening device, and who has it right now?” With thinking off, a fresh chat hit the 24-call limit.
+            With thinking on, another fresh chat answered in about 30 seconds.</p>
           <a class="text-link" href="#try-the-handoff">Try the handoff {{ partial "arrow.html" }}</a>
         </div>
       </div>
@@ -52,7 +70,7 @@
           <a class="text-link" href="{{ relref $ "/features" }}#code-mode">Code Mode in the beta {{ partial "arrow.html" }}</a>
         </div>
       </div>
-      {{ partial "demo-shots.html" (slice .sources .search) }}
+      {{ partial "demo-shots.html" (slice .search .sources) }}
     </section>
   {{ end }}
 
