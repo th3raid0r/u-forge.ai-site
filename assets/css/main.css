@@ -405,6 +405,10 @@ a:hover .arrow-icon {
   white-space: nowrap;
 }
 
+.premiere video:not([controls]) {
+  cursor: pointer;
+}
+
 .premiere video {
   width: 100%;
   height: auto;
@@ -704,6 +708,7 @@ figcaption a {
   margin-bottom: 0;
 }
 
+#thinking .section-heading--split,
 #features .section-heading--split,
 #roadmap {
   align-items: center;

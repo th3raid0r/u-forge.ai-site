@@ -6,7 +6,8 @@ description = "Download Universe Forge for Linux x86_64. Start your own world or
 **Start a new world, even if you tried an earlier beta.** Migration of existing worlds
 and custom schemas is unsupported. [Back up your world]({{< docs "docs/graph-checkpoint.md" >}})
 before launching and leave the original untouched. Startup can upgrade a
-database before the window opens.
+database before the window opens. Beta 4 also rewrites older `u-forge.toml`
+settings files. Back up that file before opening an existing profile.
 
 {{< beta-download >}}
 
@@ -15,18 +16,18 @@ database before the window opens.
 ## Launch in a separate profile
 
 Save both files in the same folder. Open a terminal there and run this block
-**each time** to verify the download and keep beta 3 separate from your usual profile.
+**each time** to verify the download and keep the beta separate from your usual profile.
 Double-clicking the AppImage uses your usual profile instead.
 
 ```bash
 app=u-forge-{{< param beta >}}-x86_64.AppImage
-beta="$HOME/.local/share/u-forge-beta.3"
+beta="$HOME/.local/share/u-forge-beta.4"
 sha256sum --check "$app.sha256" && chmod +x "$app" &&
   XDG_CONFIG_HOME="$beta/config" XDG_DATA_HOME="$beta/data" "./$app"
 ```
 
 Choose one starting point per profile. To try another, change
-`u-forge-beta.3` in the block to a new folder name. Use the same name
+`u-forge-beta.4` in the block to a new folder name. Use the same name
 each time you come back.
 
 ## Explore a sample
@@ -39,10 +40,8 @@ part of their name. Try [the guided lookup](/demo/#explore-the-saved-world).
 The app prepares local AI in the background. You can edit, use Viewpoint and
 search by keyword without waiting for downloads.
 
-**New in beta 3:** Open **The Recycler Core** and look for **Situations** under
-**Details → Properties**. Change a situation’s status in the form, choose
-**Done**, then save in Details. Encounters and Rumors also have a direct
-**Edit** action.
+Look for a shield for each faction, a peak for each place and a lightning
+bolt for each event. Select a character to see who they’re connected to.
 
 ## Build your first world
 
@@ -68,16 +67,16 @@ instead. To open an exported campaign, follow the
    below the message box. If it says *direct chat*, switch before asking it
    to change the world.
 
-### Try the handoff
+In **File → Settings… → Assistant**, choose **Tool** for individual tools,
+**Hybrid** to allow scripts too, or **Code** to require a script. Save to
+apply the change to your next turn. If **Auto** needs more memory than you
+have, choose a smaller **Context** in **Backend Settings → Show expert settings**.
 
-The film uses a development build and starts from scratch. The bundled
-sample already contains the result.
-[Build the station from the prompt](/demo/#build-the-station)
-or [try the handoff](/demo/#try-the-handoff).
+### Try Code Mode
 
-The Assistant uses saved prompt and tool-limit changes on your next turn,
-without a restart. For sampling, open **Backend Settings → Show expert settings**.
-Fresh profiles inherit Lemonade’s values unless you set overrides.
+[Build a station from an empty world](/demo/#build-the-station) or
+[compare thinking on and off](/demo/#thinking). If you opened the bundled
+sample, [check what Bren heard]({{< docs "docs/assistant.md" >}}) instead.
 
 Review [model settings and data sharing]({{< docs "docs/manual-routing-policy.md" >}})
 before connecting an external service or enabling remote chat.

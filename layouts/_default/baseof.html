@@ -28,7 +28,7 @@
     {{ $image := (resources.Get "images/fjord.webp").Fill "1200x630 Center jpg q90" }}
     {{ $alt := "A little boat sets sail between the mountains of a moonlit fjord." }}
     {{ if eq .Layout "demo" }}
-      {{ $image = resources.Get "images/station.png" }}
+      {{ $image = resources.Get hugo.Data.demo.scene.poster }}
       {{ $alt = hugo.Data.demo.scene.alt }}
     {{ end }}
     <meta property="og:image" content="{{ $image.Permalink }}">

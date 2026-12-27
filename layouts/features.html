@@ -22,8 +22,8 @@
             <div{{ with .id }} id="{{ . }}"{{ end }}>
               <dt>{{ .name }}</dt>
               <dd>{{ .text }}
-                {{ if .doc }}<a href="{{ site.Params.docsURL }}/{{ .doc }}">{{ .link }}</a>{{ end }}
-                {{ if .image }}<a href="{{ .image | relURL }}">{{ .link }}</a>{{ end }}
+                {{ if .doc }}<a href="{{ site.Params.githubURL }}/blob/v{{ site.Params.beta }}/{{ .doc }}">{{ .link }}</a>{{ end }}
+                {{ if .image }}<a href="{{ (resources.Get .image).RelPermalink }}">{{ .link }}</a>{{ end }}
               </dd>
             </div>
           {{ end }}
@@ -31,8 +31,8 @@
       </section>
     {{ end }}
     <aside class="roadmap-note">
-      <p class="eyebrow">Development preview</p>
-      <p>The <a href="{{ relref . "/demo" }}">45-second film</a> shows an earlier development build. The features above are in the beta. For ideas that haven’t shipped, <a href="{{ relref . "/roadmap" }}">see the roadmap</a>.</p>
+      <p class="eyebrow">Try it yourself</p>
+      <p>Watch <a href="{{ relref . "/demo" }}">Code Mode build Kestrel Station</a> and <a href="{{ relref . "/demo" }}#thinking">compare the same prompt with thinking on and off</a>. For ideas that haven’t shipped, <a href="{{ relref . "/roadmap" }}">see the roadmap</a>.</p>
       <a class="button button--primary" href="{{ relref . "/download" }}">Try the Linux beta {{ partial "arrow.html" }}</a>
     </aside>
   </article>

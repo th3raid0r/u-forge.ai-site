@@ -1,14 +1,17 @@
 scene:
-  alt: Gold lines connect engineer Elias Kerr to the Breath Guild, his logbook and the life-support deck called the Lungs.
-  title: From a blank canvas to tonight’s game.
+  poster: images/kestrel.png
+  film: kestrel.mp4
+  seconds: 48
+  alt: Gold lines connect Sister Lenn Ayris to the Quiet Choir and Tunnel 7-C on Kestrel Station.
+  title: Thirty-six hours of air.
   hook: >-
-    The miners are on strike. Management says the air leak is fixed.
-    The night shift knows there are 36 hours left. Do you tell the day shift
-    and risk a stampede?
+    The miners are on strike. Management says the leak is fixed.
+    The night shift knows better. Do you tell the day shift and risk a stampede?
   creation: >-
-    In 7 minutes and 8 seconds, one prompt gave us three factions, five places
-    and a web of people with reasons to keep quiet. Where would you start?
-  caption: "45-second silent film · Beta 3, waits cut, failed lookup included. Cover image from a fresh beta 4 run."
+    We gave the Assistant one prompt and an empty world. About 40 seconds later,
+    Kestrel Station and three factions appeared. Three minutes in, we had a
+    strike, a cover-up and a reason to break into a sealed tunnel.
+  caption: "Silent film · Waits cut. The clock shows time since we sent the prompt."
 
 creation:
   - image: images/kestrel-start.png
@@ -17,6 +20,14 @@ creation:
   - image: images/kestrel-links.png
     alt: The strike, the oxygen leak and the discovery in Tunnel 7-C connect the miners, management and the Quiet Choir.
     caption: Three minutes in, the graph had 16 items and 42 links. One property edit was refused. The reply finished at 3 minutes 23 seconds.
+
+thinking:
+  - image: images/anvil-logbook.png
+    alt: Engineer Elias Kerr connects to the Breath Guild, his logbook and the life-support deck called the Lungs.
+    caption: Kerr carries the logbook. Follow it to his measurement, then to the rumor it confirms in the union hall.
+  - image: images/viewpoint.png
+    alt: "Corin Vess’s Viewpoint shows what the Breath Guild told him on the night shift, separately from its private note."
+    caption: "The Guild told Corin, “Kerr’s balance says thirty-six hours. Not days. Keep it from the day shift until the repair is real.”"
 
 handoff:
   - image: images/handoff.png

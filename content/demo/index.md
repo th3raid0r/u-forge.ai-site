@@ -1,42 +1,35 @@
 +++
-title = "Asterion Station · Watch the 45-second demo"
-description = "See how one prompt became three factions, five places and an opening scene in seven minutes. Watch the film, explore the links and try the prompt."
+title = "Kestrel Station · Watch the demo"
+description = "Watch a strike turn into a playable station. Compare two worlds built with thinking off and on, follow the clues and try the same prompt."
 layout = "demo"
 +++
 
-[Download and launch the beta in a separate profile](/download/). Choose
-**Demo World** to inspect the finished example, or **Empty World** to build
-your own. Use a fresh profile for each.
+[Download and launch the beta in a separate profile](/download/).
+Choose one starting point per profile.
 
 ### Explore the saved world · No model {#explore-the-saved-world}
 
-Choose **Demo World → Start exploring**. The beta’s saved version includes
-the later additions: **15 items and 36 relationships**. Open **The Hub
-Market** and read the encounters. Who will your players talk to first?
+**Demo World → Start exploring** opens **Asterion Station**, the bundled sample,
+not the world in the film. Find **Rhea Olos** in **World**. Open **Relationships**
+and follow **Shared with** to **Bren Kada**.
 
-To check the handoff, in **Search → Words**, look for
-*listening device*. Open **Union Office Listening Device → Relationships**.
-Follow **Owned by** to Meridian Extraction Holdings and **Carried by** to
-Nix. The old note about Rhea finding it still matters. It answers a different
-question.
+Select Rhea and choose Bren in **Viewpoint**. Click **Why?** to see his warning:
+“Someone is listening.” Which part of Rhea’s secret did she keep to herself?
 
-Select **Rhea Olos** on the canvas. In **Viewpoint**, choose **Bren Kada**
-and click **Why?** [Bren heard “Someone is listening.”](/images/warning.png)
-That doesn’t tell him who owns the device. If the players accuse management,
-does he believe them?
+To check the handoff in this sample, search **Words** for *listening device*.
+Open **Union Office Listening Device → Relationships**. Meridian Extraction
+Holdings owns it. Nix Copperwake carries it. Rhea’s note describes an earlier
+moment.
 
 ### Build the station · With a model {#build-the-station}
-
-The film shows a **beta 3 development build**. We ran
-Qwen4-35B-A3B-GGUF locally on a Radeon 8060S with cached models. The first
-visible batch took 66 seconds. Names, links and timing will vary.
 
 1. Choose **Empty World**. Close **Your world is ready** without creating
    a location. [Select a tool-capable chat model](/download/#set-up-the-assistant).
 2. In **File → Settings… → Assistant**, choose **Code** under **Assistant mode**
-   and save. On beta 3, set **Force Code Mode** to **Required** instead.
-   The change applies to the next turn.
-3. Paste this into **Assistant** and press Enter. Keep the canvas open.
+   and save. The change applies to the next turn.
+3. In **Assistant**, turn **Use thinking** off to match the film, or leave it
+   on to [try a more detailed investigation](#thinking) if your model supports it.
+   Paste this prompt and press Enter. Keep the canvas open.
 
 {{< prompt >}}The miners on an asteroid station just went on strike. Management says the oxygen leak is fixed. The night shift knows we have 36 hours of air left. Build this station in my world. Give me three factions, their leaders, a station engineer, and a few places the players can visit. Give each faction a reason to keep the truth quiet. Connect the people, places and motives. Leave the ending open.{{< /prompt >}}
 
@@ -67,10 +60,8 @@ instead.
    Ask: *Who owns the Union Office Listening Device, and who has it right
    now? Check the world records, cite your sources and leave everything unchanged.*
 
-Use **your item’s exact name**. In the beta 3 film, the first lookup for
-“the listening device” hit the call limit. Click the source and check the
-links yourself. After a
-restart the model got both names right but mixed up who originally found it.
+Use **your item’s exact name**. Click the sources and check the links yourself.
+A summary can still name the old carrier even after the relationship changes.
 
 [Check sources and run a reusable macro]({{< docs "docs/assistant.md" >}}) ·
 [See all features](/features/)
